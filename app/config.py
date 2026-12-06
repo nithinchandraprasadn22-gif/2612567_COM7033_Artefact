@@ -142,7 +142,7 @@ class BaseConfig:
         if problems:
             raise ConfigError(
                 "Unsafe configuration: " + " ".join(problems)
-                + " Run 'python scripts/generate_keys.py' to create a local .env file."
+                + " Run 'python generate_keys.py' to create a local .env file."
             )
 
 
