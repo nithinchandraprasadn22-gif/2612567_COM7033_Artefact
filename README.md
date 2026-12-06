@@ -11,11 +11,30 @@ wellbeing, disability, accommodation or other) and lets the Student Support Serv
 safely. It replaces a process based on email and spreadsheets that had weak security, poor auditing and
 inconsistent case handling.
 
-Results at release: **220 automated tests passing** (unit, integration, STRIDE security and end-to-end
-browser tests), **99 percent** branch-weighted coverage, **no Bandit findings** and **no known vulnerable
-dependencies** (pip-audit). See `docs/05_Test_Report.md`.
+Results: **220 automated tests passing** (unit, integration, STRIDE security and end-to-end browser
+tests), **99 percent** branch-weighted coverage, **no Bandit findings** and **no known vulnerable
+dependencies** (pip-audit).
 
-![Architecture](docs/diagrams/architecture_diagram.png)
+## Diagrams
+
+### Architecture
+
+![Architecture](diagrams/architecture.png)
+
+Every request passes the security pipeline first (security headers, rate limits, session timeouts and
+the CSRF check). The blueprints contain no SQL; only the repository modules talk to the three SQLite
+databases, always with bound parameters. Secrets come from the environment and never from the code.
+
+### Website workflow
+
+![Website workflow](diagrams/website_workflow.png)
+
+A student submits a request, the system validates and encrypts it and saves it as **New**, an
+administrator assigns it to a caseworker, and the caseworker works on it, asks the student for
+information when needed (**Awaiting Student**) and closes it. Closed cases are archived (read-only) and
+purged after the retention period. Every step is written to the audit log.
+
+The draw.io sources (`.drawio`) are next to the PNG files and open in https://app.diagrams.net.
 
 ## 1. Features by role
 
@@ -48,10 +67,18 @@ note added, role changed, access denied and more) is written to a tamper-evident
 | Information leakage (I) | Generic error pages, debug always off, `Cache-Control: no-store` on private pages | `app/__init__.py` |
 | Flooding (D) | Flask-Limiter on login and registration, 64 KB request limit, pagination | `app/auth/routes.py`, `app/config.py` |
 | Privilege escalation (E) | `@role_required` on every route, role never taken from the request, admins cannot change or deactivate themselves, last admin protected | `app/security/decorators.py`, `app/admin/routes.py` |
-| Secrets exposure | Secrets only in environment variables or a git-ignored `.env`; the app refuses to start with missing or weak secrets | `app/config.py`, `scripts/generate_keys.py` |
+| Secrets exposure | Secrets only in environment variables or a git-ignored `.env`; the app refuses to start with missing or weak secrets | `app/config.py`, `generate_keys.py` |
 
-Known limitations and residual risks (for example no multi-factor authentication yet) are discussed
-openly in `docs/07_Evaluation_Report.md`.
+Known limitations (planned improvements, in priority order):
+
+- There is no multi-factor authentication yet; TOTP for staff and administrators comes first.
+- The minimum password length is 12 characters. NIST SP 800-63B-4 asks for 15 when a password is the
+  only factor, so the minimum should rise to 15 unless MFA is required.
+- Passwords use bcrypt (cost 12). Argon2id is the planned upgrade, by rehashing at the next login.
+- Category, status and dates are not encrypted, so they can be filtered in SQL; they are protected by
+  access control. An encrypted disk or SQLCipher would cover them.
+- SQLite suits a single server, and rate limits are kept in memory unless `RATELIMIT_STORAGE_URI`
+  points at Redis. The repository layer keeps a move to PostgreSQL simple.
 
 ## 3. Quick start (local, for marking)
 
@@ -73,7 +100,7 @@ Or unzip `2612567_COM7033_Artefact.zip` and open a terminal in the `2612567_COM7
 python -m venv .venv
 .venv\Scripts\activate                      # Linux/macOS: source .venv/bin/activate
 pip install -r requirements-dev.txt
-python scripts/generate_keys.py             # creates .env with fresh random keys
+python generate_keys.py                     # creates .env with fresh random keys
 flask --app wsgi init-db                    # creates instance/identity.db, cases.db, audit.db
 flask --app wsgi seed-demo                  # loads synthetic demo users and cases
 flask --app wsgi run                        # open http://127.0.0.1:5000
@@ -110,8 +137,8 @@ with the key that encrypted it, so never delete `.env` while the databases still
 
 | Message or problem | What to do |
 |---|---|
-| `Unsafe configuration: SECRET_KEY must be set ...` | The `.env` file is missing. Run `python scripts/generate_keys.py`. |
-| `seed-demo is disabled with the production configuration.` | `.env` must contain `FLASK_CONFIG=development` (the key script writes this line). |
+| `Unsafe configuration: SECRET_KEY must be set ...` | The `.env` file is missing. Run `python generate_keys.py`. |
+| `seed-demo is disabled with the production configuration.` | `.env` must contain `FLASK_CONFIG=development` (`generate_keys.py` writes this line). |
 | `Demo data is already loaded.` | The demo data exists already. To start again, see "Resetting the demo data". |
 | PowerShell refuses to run `activate` | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in that window only, or use Command Prompt. |
 | Port 5000 is already in use | Run `flask --app wsgi run --port 5001` and open `http://127.0.0.1:5001`. |
@@ -124,9 +151,8 @@ python -m playwright install chromium                      # once, for the brows
 python -m pytest                                            # all 220 tests
 python -m pytest -m "not e2e"                               # skip the browser tests
 python -m pytest --cov=app --cov-branch --cov-report=term-missing
-bandit -r app scripts serve.py wsgi.py
+bandit -r app generate_keys.py serve.py wsgi.py
 pip-audit -r requirements.txt
-python scripts/capture_screenshots.py                       # regenerates docs/screenshots
 ```
 
 | Folder | Tests |
@@ -136,7 +162,9 @@ python scripts/capture_screenshots.py                       # regenerates docs/s
 | `tests/security/` | 88 STRIDE tests, one file per category |
 | `tests/e2e/` | 7 Playwright journeys in headless Chromium with CSRF switched on |
 
-## 5. Administration commands
+Every test uses fresh temporary databases, so the tests never touch the demo data in `instance/`.
+
+## 5. Administration commands and production use
 
 | Command | Purpose |
 |---|---|
@@ -147,8 +175,18 @@ python scripts/capture_screenshots.py                       # regenerates docs/s
 | `flask --app wsgi verify-audit` | Check the audit hash chain (exit code 1 if broken) |
 | `flask --app wsgi purge-archived [--days N]` | Delete archived cases older than the retention period (audited) |
 
-Production deployment (Waitress behind an HTTPS reverse proxy, secrets, backups, scheduled jobs) is
-described in `docs/06_Deployment_Guide.md`.
+Running in production (short form):
+
+1. Install with `pip install -r requirements.txt` in a virtual environment on the server.
+2. Run `python generate_keys.py --print` and put the three values in the server's environment (or in
+   a `.env` file that only the service account can read), with `FLASK_CONFIG=production`. Keep an
+   offline copy of `FIELD_ENCRYPTION_KEYS`: without it the encrypted case text cannot be read.
+3. Run `flask --app wsgi init-db`, then `flask --app wsgi create-admin`.
+4. Start the server with `BEHIND_PROXY=1 python serve.py` (Waitress on 127.0.0.1:8000) and put an
+   HTTPS reverse proxy (nginx, Caddy or IIS) in front of it. If the proxy runs on another machine,
+   set `TRUSTED_PROXY` to its address.
+5. Back up the `instance` folder regularly and keep the keys apart from the backups. Schedule
+   `flask --app wsgi verify-audit` daily and `flask --app wsgi purge-archived` monthly.
 
 ## 6. Project structure
 
@@ -179,44 +217,27 @@ described in `docs/06_Deployment_Guide.md`.
     integration/                34 route, workflow and CLI tests
     security/                   88 STRIDE tests, one file per category
     e2e/                        7 Playwright browser journeys
-  scripts/
-    generate_keys.py            creates .env with fresh random keys
-    capture_screenshots.py      regenerates docs/screenshots
-    create_github_issues.sh     creates the tracked work items as GitHub issues
-  docs/                         SSDLC documents 00 to 07 and the issue tracker
-    diagrams/                   draw.io sources and PNG exports
-    screenshots/                screenshots of the running application
-    evidence/                   saved test, coverage and scan output
+  diagrams/
+    architecture.png            architecture diagram (draw.io source: architecture.drawio)
+    website_workflow.png        website workflow diagram (draw.io source: website_workflow.drawio)
+  generate_keys.py              creates .env with fresh random keys
   wsgi.py                       entry point for the flask command and WSGI servers
   serve.py                      production server (Waitress)
   requirements.txt              pinned runtime packages
   requirements-dev.txt          test and scan tools
   .env.example                  the environment variables the app needs (no real values)
   pytest.ini, .coveragerc       test and coverage settings
-  CHANGELOG.md                  release notes
 ```
 
 Created on your machine and never committed (see `.gitignore`): `.env`, `instance/` (the three
 databases), `logs/` and `.venv/`.
 
-## 7. Documentation (SSDLC)
+The SSDLC documents (requirements specification, project plan, design document, test plan and report,
+deployment guide and evaluation report) and the AI use statement are submitted separately on Moodle.
 
-| Stage | Document |
-|---|---|
-| Requirements analysis | `docs/01_Requirements_Specification.md` (stakeholders, use cases, user stories, FR/SR/ER, data classification, traceability matrix) |
-| Planning | `docs/02_Project_Plan_and_Risk_Assessment.md` and `docs/issue_tracker.md` |
-| Design | `docs/03_Design_Document.md` and `docs/diagrams/` (architecture, workflow, use case, ER, DFD with trust boundaries; draw.io sources and PNGs) |
-| Testing | `docs/04_Test_Plan.md`, `docs/05_Test_Report.md`, `docs/evidence/`, `docs/screenshots/` |
-| Deployment | `docs/06_Deployment_Guide.md` |
-| Evaluation and maintenance | `docs/07_Evaluation_Report.md` |
-| AI use statement | Submitted separately on Moodle (not kept in this repository) |
-| Submission checklist | `docs/00_Submission_Checklist.md` |
-
-## 8. Version control
+## 7. Version control
 
 Development used `main` (releases), `develop` (integration) and short-lived `feature/` and `fix/`
-branches merged with `--no-ff` merge commits, so each feature is visible in the history
-(`git log --graph --oneline --all`). Work items are listed in `docs/issue_tracker.md`;
-`scripts/create_github_issues.sh` creates them as GitHub issues after the repository is pushed.
-The repository is published at https://github.com/nithinchandraprasadn22-gif/2612567_COM7033_Artefact, where the
-same work items are on the Issues tab.
+branches merged with `--no-ff` merge commits, so each piece of work is visible in the history
+(`git log --graph --oneline --all`). Releases are tagged, and the work items and the defects found by
+testing are listed on the Issues tab of this repository.
