@@ -95,7 +95,7 @@ class BaseConfig:
     REGISTER_RATE_LIMIT = "5 per minute;30 per hour"
 
     # --- Password hashing and lockout ----------------------------------------
-    BCRYPT_ROUNDS = 12                    # about 0.2 to 0.3 seconds per hash
+    BCRYPT_ROUNDS = 12                    # about 0.56 s per hash measured on the dev VM (OWASP: under 1 s)
     LOCKOUT_THRESHOLD = 5                 # module UC-01: 5 failed attempts
     LOCKOUT_MINUTES = 15                  # module UC-01: lock for 15 minutes
 
