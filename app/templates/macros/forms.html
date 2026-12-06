@@ -1,0 +1,36 @@
+{# Form helpers. Every input gets a visible label, an optional hint and
+   error messages linked with aria-describedby for screen reader users. #}
+
+{% macro render_field(field, hint=None) %}
+  {% set ids = [] %}
+  {% if hint %}{% set _ = ids.append(field.id ~ '-hint') %}{% endif %}
+  {% for error in field.errors %}{% set _ = ids.append(field.id ~ '-error-' ~ loop.index) %}{% endfor %}
+  <div class="form-row{% if field.errors %} has-error{% endif %}">
+    {{ field.label() }}
+    {% if hint %}<span class="hint" id="{{ field.id }}-hint">{{ hint }}</span>{% endif %}
+    {% if ids %}
+      {{ field(**dict(kwargs, **{'aria-describedby': ids|join(' '), 'aria-invalid': 'true' if field.errors else 'false'})) }}
+    {% else %}
+      {{ field(**kwargs) }}
+    {% endif %}
+    {% for error in field.errors %}
+      <p class="field-error" id="{{ field.id }}-error-{{ loop.index }}">{{ error }}</p>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro render_checkbox(field) %}
+  <div class="form-row{% if field.errors %} has-error{% endif %}">
+    <div class="checkbox-row">
+      {% if field.errors %}
+        {{ field(**{'aria-describedby': field.id ~ '-error-1', 'aria-invalid': 'true'}) }}
+      {% else %}
+        {{ field() }}
+      {% endif %}
+      {{ field.label() }}
+    </div>
+    {% for error in field.errors %}
+      <p class="field-error" id="{{ field.id }}-error-{{ loop.index }}">{{ error }}</p>
+    {% endfor %}
+  </div>
+{% endmacro %}

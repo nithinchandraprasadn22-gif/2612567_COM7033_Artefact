@@ -1,0 +1,36 @@
+{% extends "shared/case_manage.html" %}
+{% from "macros/forms.html" import render_field %}
+{# Same case page as staff, plus administrator actions: assign and archive. #}
+{% block admin_actions %}
+<section class="card">
+  <h2>Assignment</h2>
+  {% if can_manage %}
+    {% if assign_form.staff_id.choices|length > 1 %}
+    <form method="post" action="{{ url_for('admin.assign_case', case_id=case.id) }}" novalidate>
+      {{ assign_form.hidden_tag() }}
+      {{ render_field(assign_form.staff_id) }}
+      <button type="submit" class="btn">{{ "Reassign case" if case.assigned_staff_id else "Assign case" }}</button>
+    </form>
+    {% else %}
+    <p class="muted">There are no active support staff accounts. <a href="{{ url_for('admin.new_user') }}">Create one</a> first.</p>
+    {% endif %}
+  {% else %}
+    <p class="muted">Archived cases cannot be reassigned.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Archive</h2>
+  {% if case.is_archived %}
+    <p>This case was archived on {{ case.archived_at|datetime }}. It is read-only and will be removed after the retention period.</p>
+  {% elif case.status == 'Closed' %}
+    <p class="muted small">Archiving keeps the record for the retention period but removes it from active lists. It cannot be undone.</p>
+    <form method="post" action="{{ url_for('admin.archive_case', case_id=case.id) }}">
+      {{ archive_form.hidden_tag() }}
+      <button type="submit" class="btn btn-danger">Archive this case</button>
+    </form>
+  {% else %}
+    <p class="muted">Only closed cases can be archived.</p>
+  {% endif %}
+</section>
+{% endblock %}

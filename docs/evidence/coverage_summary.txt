@@ -1,0 +1,38 @@
+Name                          Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------
+app\__init__.py                 114      1     16      2    98%   30->34, 40
+app\admin\__init__.py             1      0      0      0   100%
+app\admin\routes.py             220      9     44      9    93%   147, 236, 240, 254, 260, 277, 292, 307, 341
+app\audit.py                     87      1     22      1    98%   161
+app\auth\__init__.py              1      0      0      0   100%
+app\auth\routes.py               90      0     24      0   100%
+app\casework\__init__.py          1      0      0      0   100%
+app\casework\routes.py           59      1     20      1    97%   29
+app\cli.py                      115      1     18      1    98%   187
+app\config.py                   102      1     14      1    98%   35
+app\constants.py                 50      0      0      0   100%
+app\db.py                        51      0     10      0   100%
+app\extensions.py                 9      0      0      0   100%
+app\forms\__init__.py             2      0      0      0   100%
+app\forms\admin_forms.py         27      0      6      0   100%
+app\forms\auth_forms.py          46      0     10      0   100%
+app\forms\case_forms.py          30      0      0      0   100%
+app\main\__init__.py              1      0      0      0   100%
+app\main\routes.py               49      0     10      0   100%
+app\models\__init__.py            0      0      0      0   100%
+app\models\cases.py             177      0     38      0   100%
+app\models\users.py             140      0     10      0   100%
+app\security\__init__.py          0      0      0      0   100%
+app\security\crypto.py           47      0     10      0   100%
+app\security\decorators.py       21      0      6      0   100%
+app\security\passwords.py        64      0     26      0   100%
+app\security\permissions.py      28      0     16      0   100%
+app\security\redirects.py        12      0      8      0   100%
+app\staff\__init__.py             1      0      0      0   100%
+app\staff\routes.py              26      0      0      0   100%
+app\student\__init__.py           1      0      0      0   100%
+app\student\routes.py            69      0     10      0   100%
+app\utils.py                     25      0      8      0   100%
+app\views.py                     10      0      2      0   100%
+-------------------------------------------------------------------------
+TOTAL                          1676     14    328     15    99%

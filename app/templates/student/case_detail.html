@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_field %}
+{% from "macros/ui.html" import status_badge %}
+{% block title %}{{ case.reference }}{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('student.dashboard') }}">My requests</a></p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow ref">{{ case.reference }}</p>
+    <h1>{{ case.subject }}</h1>
+    <p class="lead">{{ status_badge(case.status) }}{% if case.is_archived %} {{ status_badge(case.status, archived=True) }}{% endif %}</p>
+  </div>
+</div>
+
+<div class="grid layout-main-side">
+  <div class="stack">
+    <section class="card">
+      <h2>Your request</h2>
+      <p class="prose">{{ case.description }}</p>
+    </section>
+
+    <section class="card">
+      <h2>Updates</h2>
+      {% include "shared/timeline.html" %}
+    </section>
+
+    {% if can_reply %}
+    <section class="card">
+      <h2>Reply to the support team</h2>
+      {% if case.status == 'Awaiting Student' %}
+      <p class="flash flash-warning">The support team is waiting for information from you.</p>
+      {% endif %}
+      <form method="post" action="{{ url_for('student.reply', case_id=case.id) }}" novalidate>
+        {{ form.hidden_tag() }}
+        {{ render_field(form.message, required=True, maxlength=2000, rows=5) }}
+        <button type="submit" class="btn">Send reply</button>
+      </form>
+    </section>
+    {% else %}
+    <section class="card tint">
+      <p>This request is closed. If you need more help, please <a href="{{ url_for('student.new_case') }}">submit a new request</a>.</p>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="card">
+    <h2>Details</h2>
+    <dl class="details">
+      <dt>Reference</dt><dd class="ref">{{ case.reference }}</dd>
+      <dt>Category</dt><dd>{{ case.category }}</dd>
+      <dt>Status</dt><dd>{{ case.status }}</dd>
+      <dt>Caseworker</dt><dd>{{ assignee.full_name if assignee else "Not yet assigned" }}</dd>
+      <dt>Submitted</dt><dd>{{ case.created_at|datetime }}</dd>
+      <dt>Last updated</dt><dd>{{ case.updated_at|datetime }}</dd>
+      <dt>Consent given</dt><dd>{{ case.consent_at|datetime }}</dd>
+    </dl>
+  </aside>
+</div>
+{% endblock %}

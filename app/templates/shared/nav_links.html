@@ -1,0 +1,21 @@
+{# Navigation links for the logged-in user's role. Only links the role can
+   actually use are shown (the server still checks every route). #}
+{% macro nav(endpoint, label, match=None) -%}
+  {%- set active = request.endpoint == endpoint or (match and request.endpoint and request.endpoint.startswith(match)) -%}
+  <li><a href="{{ url_for(endpoint) }}" {% if active %}aria-current="page"{% endif %}>{{ label }}</a></li>
+{%- endmacro %}
+{% if current_user.is_student %}
+  {{ nav('student.dashboard', 'My requests') }}
+  {{ nav('student.new_case', 'New request') }}
+  {{ nav('student.my_data', 'My data') }}
+{% endif %}
+{% if current_user.is_staff %}
+  {{ nav('staff.dashboard', 'My cases', 'staff.') }}
+{% endif %}
+{% if current_user.is_admin %}
+  {{ nav('admin.dashboard', 'Overview') }}
+  {{ nav('admin.cases', 'Cases', 'admin.case') }}
+  {{ nav('admin.users', 'Users', 'admin.user') }}
+  {{ nav('admin.audit_log', 'Audit log', 'admin.audit') }}
+{% endif %}
+{{ nav('main.account', 'My account') }}

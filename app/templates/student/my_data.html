@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}My data{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Your rights under UK GDPR</p>
+    <h1>My data</h1>
+    <p class="lead">This page shows the personal information the Student Support Service holds about you. You can download a copy in JSON format.</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('student.download_my_data') }}">Download my data</a>
+  </div>
+</div>
+
+<div class="grid layout-main-side">
+  <div class="stack">
+    {% for case in cases %}
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="ref">{{ case.reference }}</span> &middot; {{ case.subject }}</h2>
+        <span class="badge badge-neutral">{{ case.status }}{% if case.archived %}, archived{% endif %}</span>
+      </div>
+      <dl class="details">
+        <dt>Category</dt><dd>{{ case.category }}</dd>
+        <dt>Submitted</dt><dd>{{ case.submitted_at|datetime }}</dd>
+        <dt>Last updated</dt><dd>{{ case.last_updated_at|datetime }}</dd>
+        <dt>Consent given</dt><dd>{{ case.consent_given_at|datetime }}</dd>
+        <dt>Caseworker</dt><dd>{{ case.assigned_caseworker or "Not yet assigned" }}</dd>
+        <dt>Description</dt><dd class="prose">{{ case.description }}</dd>
+        <dt>History entries</dt><dd>{{ case.history|length }}</dd>
+      </dl>
+    </section>
+    {% else %}
+    <section class="card"><p class="muted">You have not submitted any support requests.</p></section>
+    {% endfor %}
+  </div>
+  <aside class="card">
+    <h2>Account</h2>
+    <dl class="details">
+      <dt>Name</dt><dd>{{ current_user.full_name }}</dd>
+      <dt>Email</dt><dd>{{ current_user.email }}</dd>
+      <dt>Student ID</dt><dd>{{ current_user.student_number }}</dd>
+      <dt>Course</dt><dd>{{ current_user.course }}</dd>
+      <dt>Created</dt><dd>{{ current_user.created_at|datetime }}</dd>
+      <dt>Privacy notice accepted</dt><dd>{{ current_user.privacy_accepted_at|datetime }}</dd>
+    </dl>
+    <p class="small muted form-footnote">To correct any of this information, reply on one of your requests or contact the Student Support team.
+      Your password is stored only as a one-way hash and is never shown.</p>
+  </aside>
+</div>
+{% endblock %}
