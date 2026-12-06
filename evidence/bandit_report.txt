@@ -1,10 +1,11 @@
-Run started:2026-12-06 22:07:10.460674+00:00
+Command: bandit -r app generate_keys.py serve.py wsgi.py
+Run started:2026-12-06 23:15:20.594701+00:00
 
 Test results:
 	No issues identified.
 
 Code scanned:
-	Total lines of code: 2823
+	Total lines of code: 2712
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 2
 

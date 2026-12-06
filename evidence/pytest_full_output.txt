@@ -1,4 +1,4 @@
-Test run: 2026-12-06 22:05 UTC | Python 3.12.9 | Windows Server 2025 | pytest 9.2.0, pytest-cov 7.1.0, Playwright 1.65.3 (Chromium)
+Test run: 2026-12-06 23:14 UTC | Python 3.12.9 | Windows Server 2025 | pytest 9.2.0, pytest-cov 7.1.0, Playwright 1.65.3 (Chromium)
 ============================= test session starts =============================
 platform win32 -- Python 3.12.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Administrator\Downloads\Yash_Freied_Dev-20261206T183757Z-1-001\Yash_Freied_Dev\student-support-cms\.venv\Scripts\python.exe
 rootdir: C:\Users\Administrator\Downloads\Yash_Freied_Dev-20261206T183757Z-1-001\Yash_Freied_Dev\student-support-cms
@@ -228,7 +228,7 @@ tests/unit/test_repositories.py::test_ut15_export_excludes_internal_notes PASSED
 tests/unit/test_repositories.py::test_ut15_purge_removes_only_old_archived_cases PASSED [ 99%]
 tests/unit/test_repositories.py::test_ut15_date_helpers PASSED           [100%]
 
-- generated xml file: C:\Users\Administrator\Downloads\Yash_Freied_Dev-20261206T183757Z-1-001\Yash_Freied_Dev\student-support-cms\docs\evidence\junit_results.xml -
+- generated xml file: C:\Users\Administrator\Downloads\Yash_Freied_Dev-20261206T183757Z-1-001\Yash_Freied_Dev\student-support-cms\evidence\junit_results.xml -
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.12.9-final-0 _______________
 
@@ -270,4 +270,4 @@ app\utils.py                     25      0      8      0   100%
 app\views.py                     10      0      2      0   100%
 -------------------------------------------------------------------------
 TOTAL                          1676     14    328     15    99%
-======================= 220 passed in 73.39s (0:01:13) ========================
+============================ 220 passed in 49.21s =============================
