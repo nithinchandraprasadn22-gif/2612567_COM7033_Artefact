@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_field %}
+{% from "macros/ui.html" import status_badge %}
+{# Case page for support staff and administrators. Students never reach
+   this template: the routes that render it are limited to staff/admin and
+   the object-level check runs before any data is loaded. #}
+{% block title %}{{ case.reference }}{% endblock %}
+{% block content %}
+{% if current_user.is_admin %}
+<p class="breadcrumb"><a href="{{ url_for('admin.cases') }}">All cases</a></p>
+{% else %}
+<p class="breadcrumb"><a href="{{ url_for('staff.dashboard') }}">My assigned cases</a></p>
+{% endif %}
+
+<div class="page-head">
+  <div>
+    <p class="eyebrow ref">{{ case.reference }}</p>
+    <h1>{{ case.subject }}</h1>
+    <p class="lead">{{ status_badge(case.status) }}{% if case.is_archived %} {{ status_badge(case.status, archived=True) }}{% endif %}
+      {% if case.category in SPECIAL_CATEGORIES %}<span class="tag-sensitive">&nbsp; Special category data</span>{% endif %}</p>
+  </div>
+</div>
+
+<div class="grid layout-main-side">
+  <div class="stack">
+    <section class="card">
+      <h2>Request from the student</h2>
+      <p class="prose">{{ case.description }}</p>
+    </section>
+
+    {% if can_manage %}
+    <section class="card">
+      <h2>Update the case</h2>
+      <p class="muted small">The student will see the new status and any message you write here.</p>
+      <form method="post" action="{{ url_for('casework.update_status', case_id=case.id) }}" novalidate>
+        {{ status_form.hidden_tag() }}
+        {{ render_field(status_form.status) }}
+        {{ render_field(status_form.message, maxlength=2000, rows=4) }}
+        <button type="submit" class="btn">Update case</button>
+      </form>
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <h2>Case history</h2>
+      {% include "shared/timeline.html" %}
+    </section>
+  </div>
+
+  <aside class="stack">
+    <section class="card">
+      <h2>Case details</h2>
+      <dl class="details">
+        <dt>Student</dt><dd>{{ student.full_name if student else "Unknown" }}</dd>
+        <dt>Student ID</dt><dd>{{ student.student_number if student else "" }}</dd>
+        <dt>Course</dt><dd>{{ student.course if student else "" }}</dd>
+        <dt>Email</dt><dd>{{ student.email if student else "" }}</dd>
+        <dt>Category</dt><dd>{{ case.category }}</dd>
+        <dt>Assigned to</dt><dd>{{ assignee.full_name if assignee else "Not assigned" }}</dd>
+        <dt>Submitted</dt><dd>{{ case.created_at|datetime }}</dd>
+        <dt>Last updated</dt><dd>{{ case.updated_at|datetime }}</dd>
+        <dt>Consent given</dt><dd>{{ case.consent_at|datetime }}</dd>
+        {% if case.closed_at %}<dt>Closed</dt><dd>{{ case.closed_at|datetime }}</dd>{% endif %}
+        {% if case.is_archived %}<dt>Archived</dt><dd>{{ case.archived_at|datetime }}</dd>{% endif %}
+      </dl>
+    </section>
+
+    {% block admin_actions %}{% endblock %}
+
+    <section class="card staff-only" aria-labelledby="notes-heading">
+      <div class="card-head">
+        <h2 id="notes-heading">Internal staff notes</h2>
+        <span class="badge badge-neutral">Staff only</span>
+      </div>
+      <p class="muted small">Never shown to the student. Keep notes factual and professional; the student can ask to see them through a formal data request.</p>
+      {% if can_manage %}
+      <form method="post" action="{{ url_for('casework.add_note', case_id=case.id) }}" novalidate>
+        {{ note_form.hidden_tag() }}
+        {{ render_field(note_form.note, maxlength=2000, rows=3) }}
+        <button type="submit" class="btn btn-secondary">Add internal note</button>
+      </form>
+      {% endif %}
+      {% if notes %}
+      <ul class="notes form-footnote">
+        {% for note in notes %}
+        <li class="note">
+          <div class="meta">{{ note.created_at|datetime }} &middot; {{ note.author_name }}</div>
+          <div class="prose">{{ note.note }}</div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted form-footnote">No internal notes yet.</p>
+      {% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

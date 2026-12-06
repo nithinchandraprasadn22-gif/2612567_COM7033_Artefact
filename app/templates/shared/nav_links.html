@@ -9,4 +9,7 @@
   {{ nav('student.new_case', 'New request') }}
   {{ nav('student.my_data', 'My data') }}
 {% endif %}
+{% if current_user.is_staff %}
+  {{ nav('staff.dashboard', 'My cases', 'staff.') }}
+{% endif %}
 {{ nav('main.account', 'My account') }}

@@ -99,12 +99,16 @@ def _init_extensions(app):
 
 def _register_blueprints(app):
     from .auth import bp as auth_bp
+    from .casework import bp as casework_bp
     from .main import bp as main_bp
+    from .staff import bp as staff_bp
     from .student import bp as student_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(student_bp)
+    app.register_blueprint(staff_bp)
+    app.register_blueprint(casework_bp)
 
 
 def _register_hooks(app):

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import status_badge %}
+{% block title %}My assigned cases{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Support staff</p>
+    <h1>My assigned cases</h1>
+    <p class="lead">Cases assigned to you by the Student Support administrators. You can only open cases that are assigned to you.</p>
+  </div>
+</div>
+
+<div class="stats" aria-label="My workload by status">
+  {% for status in STATUSES %}
+  <a class="stat" href="{{ url_for('staff.dashboard', status=status) }}" {% if selected_status == status %}aria-current="true"{% endif %}>
+    <div class="label">{{ status }}</div>
+    <div class="value">{{ counts[status] }}</div>
+  </a>
+  {% endfor %}
+</div>
+
+<div class="card flush">
+  <div class="card-head">
+    <h2>{% if selected_status %}{{ selected_status }} cases{% else %}All active cases{% endif %}</h2>
+    {% if selected_status %}<a class="btn btn-secondary btn-small" href="{{ url_for('staff.dashboard') }}">Show all</a>{% endif %}
+  </div>
+  {% if cases %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Reference</th>
+          <th scope="col">Student</th>
+          <th scope="col">Subject</th>
+          <th scope="col">Category</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="nowrap">Submitted</th>
+          <th scope="col" class="nowrap">Last updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for case in cases %}
+        {% set student = students.get(case.student_user_id) %}
+        <tr>
+          <td class="nowrap"><a class="ref" href="{{ url_for('staff.case_detail', case_id=case.id) }}">{{ case.reference }}</a></td>
+          <td>{{ student.full_name if student else "Unknown" }}<br><span class="muted small">{{ student.student_number if student else "" }}</span></td>
+          <td>{{ case.subject }}</td>
+          <td>{{ case.category }}{% if case.category in SPECIAL_CATEGORIES %}<br><span class="tag-sensitive">Special category</span>{% endif %}</td>
+          <td>{{ status_badge(case.status) }}</td>
+          <td class="nowrap">{{ case.created_at|date }}</td>
+          <td class="nowrap">{{ case.updated_at|datetime }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty"><p>No cases to show.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

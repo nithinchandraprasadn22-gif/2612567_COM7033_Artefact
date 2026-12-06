@@ -31,6 +31,8 @@ def dashboard():
     """Send each role to its own home page."""
     if current_user.is_student:
         return redirect(url_for("student.dashboard"))
+    if current_user.is_staff:
+        return redirect(url_for("staff.dashboard"))
     return redirect(url_for("main.account"))
 
 
