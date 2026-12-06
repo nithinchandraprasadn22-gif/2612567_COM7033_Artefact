@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.2 (6 December 2026)
+
+- Corrected two branch names in `docs/issue_tracker.md` and `scripts/create_github_issues.sh` (ISS-11 and ISS-17 named branches that were never created).
+- No code change.
+
 ## v1.0.1 (6 December 2026)
 
 - Corrected the bcrypt cost comment in `app/config.py` to the measured 0.56 s per hash.

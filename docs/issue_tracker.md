@@ -16,13 +16,13 @@ messages (for example `Refs ISS-05`). The same items can be created as GitHub is
 | ISS-08 | Student request submission and tracking | Feature | `feature/student-cases` | Done |
 | ISS-09 | Staff case workflow and internal notes | Feature | `feature/staff-workflow` | Done |
 | ISS-10 | Admin oversight: users, roles, assignment, archive, audit viewer | Feature | `feature/admin-oversight` | Done |
-| ISS-11 | Security headers, CSP and safe error handling | Security | `feature/security-hardening` | Done |
+| ISS-11 | Security headers, CSP and safe error handling | Security | `feature/core-platform`, `feature/authentication` | Done |
 | ISS-12 | Polished, accessible and responsive interface | Feature | `feature/ui-polish` | Done |
 | ISS-13 | Unit and integration tests | Testing | `feature/test-suite` | Done |
 | ISS-14 | STRIDE-based security tests | Testing | `feature/test-suite` | Done |
 | ISS-15 | End-to-end browser tests | Testing | `feature/e2e-tests` | Done |
 | ISS-16 | Static analysis and dependency scan, fix findings | Security | `fix/scan-findings` | Done |
-| ISS-17 | Design document and diagrams | Documentation | `feature/design-docs` | Done |
+| ISS-17 | Design document and diagrams | Documentation | `feature/secure-design`, `feature/design-diagrams` | Done |
 | ISS-18 | Test plan and test report | Documentation | `feature/test-docs` | Done |
 | ISS-19 | Deployment guide, evaluation report and AI statement | Documentation | `feature/final-docs` | Done |
 | ISS-20 | Release v1.0.0 | Release | `release/1.0.0` | Done |
