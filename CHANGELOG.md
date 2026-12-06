@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.0 (6 December 2026)
+
+- Every source file (Python, templates, stylesheet, SQL and shell script) starts with the author's name and Student ID.
+- README: repository link, clone and run steps, demo data reset, common problems and the full project structure.
+- The AI use statement is submitted separately on Moodle and is no longer kept in the repository.
+- Commit references in the documents match the published history.
+- Test and scan evidence re-run on this version: 220 tests passed, 99 percent coverage, Bandit and pip-audit clean.
+- No change to application behaviour.
+
 ## v1.0.2 (6 December 2026)
 
 - Corrected two branch names in `docs/issue_tracker.md` and `scripts/create_github_issues.sh` (ISS-11 and ISS-17 named branches that were never created).
