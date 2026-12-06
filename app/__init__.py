@@ -5,17 +5,21 @@ databases and settings, and keeps start-up steps in one readable place.
 """
 
 import logging
+from datetime import timedelta
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-from flask import Flask
+from flask import Flask, flash, redirect, render_template, request, session, url_for
+from flask_login import current_user, logout_user
+from flask_wtf.csrf import CSRFError
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from . import db
+from . import constants, db
 from .config import get_config_class
 from .extensions import (CONTENT_SECURITY_POLICY, PERMISSIONS_POLICY, csrf,
                          limiter, login_manager, talisman)
 from .security import crypto
+from .utils import format_date, format_datetime, parse_iso, to_iso, utc_now
 
 
 def create_app(config_name=None, overrides=None):
@@ -39,6 +43,10 @@ def create_app(config_name=None, overrides=None):
     db.init_schema(app)
     crypto.init_app(app)
     _init_extensions(app)
+    _register_blueprints(app)
+    _register_hooks(app)
+    _register_error_handlers(app)
+    _register_template_helpers(app)
     return app
 
 
@@ -87,3 +95,102 @@ def _init_extensions(app):
         referrer_policy="strict-origin-when-cross-origin",
         permissions_policy=PERMISSIONS_POLICY,
     )
+
+
+def _register_blueprints(app):
+    from .auth import bp as auth_bp
+    from .main import bp as main_bp
+
+    app.register_blueprint(main_bp)
+    app.register_blueprint(auth_bp)
+
+
+def _register_hooks(app):
+    # Pages that must stay reachable while a password change is required.
+    password_change_allowed = {"main.change_password", "auth.logout", "static"}
+
+    @app.before_request
+    def enforce_session_rules():
+        """Idle timeout, absolute timeout and forced password change.
+
+        Flask-Login has already rejected sessions of deactivated users and
+        sessions with an old session_version (see models/users.py).
+        """
+        if request.endpoint == "static" or not current_user.is_authenticated:
+            return None
+
+        now = utc_now()
+        last_active = parse_iso(session.get("last_active"))
+        login_at = parse_iso(session.get("login_at"))
+        idle_limit = timedelta(minutes=app.config["SESSION_IDLE_TIMEOUT_MINUTES"])
+        absolute_limit = timedelta(hours=app.config["SESSION_ABSOLUTE_TIMEOUT_HOURS"])
+
+        if (last_active is None or login_at is None
+                or now - last_active > idle_limit or now - login_at > absolute_limit):
+            from .audit import record_event
+            record_event(constants.AUDIT_SESSION_EXPIRED)
+            logout_user()
+            session.clear()
+            flash("Your session has ended because it was inactive. Please log in again.", "info")
+            return redirect(url_for("auth.login"))
+
+        session["last_active"] = to_iso(now)
+
+        if current_user.must_change_password and request.endpoint not in password_change_allowed:
+            flash("Please choose a new password before you continue.", "info")
+            return redirect(url_for("main.change_password"))
+        return None
+
+    @app.after_request
+    def prevent_caching_of_private_pages(response):
+        # Case pages contain sensitive data. "no-store" stops the browser
+        # from keeping a copy, so the Back button on a shared PC after logout
+        # cannot show a previous student's case.
+        if request.endpoint != "static":
+            response.headers["Cache-Control"] = "no-store"
+            response.headers["Pragma"] = "no-cache"
+        return response
+
+
+def _register_error_handlers(app):
+    """Friendly error pages that never show stack traces (fail securely)."""
+
+    messages = {
+        400: ("Bad request", "The request could not be understood. Please go back and try again."),
+        403: ("Access denied", "You do not have permission to view this page. This attempt has been recorded."),
+        404: ("Page not found", "The page or record you asked for does not exist, or you do not have access to it."),
+        405: ("Method not allowed", "This action is not allowed for this page."),
+        413: ("Request too large", "The information you sent is too large. Please shorten it and try again."),
+        429: ("Too many requests", "Too many attempts were made in a short time. Please wait a minute and try again."),
+        500: ("Something went wrong", "An unexpected error happened. The problem has been logged. Please try again later."),
+    }
+
+    def render_error(code):
+        title, message = messages[code]
+        return render_template("errors/error.html", code=code, title=title, message=message), code
+
+    for code in messages:
+        app.register_error_handler(code, lambda _e, code=code: render_error(code))
+
+    @app.errorhandler(CSRFError)
+    def handle_csrf_error(_error):
+        return render_template(
+            "errors/error.html", code=400, title="Form expired",
+            message="This form has expired or was not sent from this site. Please go back, refresh the page and try again.",
+        ), 400
+
+
+def _register_template_helpers(app):
+    tz_name = app.config["DISPLAY_TIMEZONE"]
+    app.add_template_filter(lambda v: format_datetime(v, tz_name), "datetime")
+    app.add_template_filter(lambda v: format_date(v, tz_name), "date")
+
+    @app.context_processor
+    def inject_constants():
+        return {
+            "ROLE_LABELS": constants.ROLE_LABELS,
+            "STATUSES": constants.STATUSES,
+            "CATEGORIES": constants.CATEGORIES,
+            "SPECIAL_CATEGORIES": constants.SPECIAL_CATEGORY_CATEGORIES,
+            "IDLE_MINUTES": app.config["SESSION_IDLE_TIMEOUT_MINUTES"],
+        }
