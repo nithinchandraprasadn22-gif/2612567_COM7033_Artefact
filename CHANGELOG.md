@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1 (6 December 2026)
+
+- Corrected the bcrypt cost comment in `app/config.py` to the measured 0.56 s per hash.
+- Corrected the branch count in `docs/00_Submission_Checklist.md`.
+- No behaviour change; full test suite re-run.
+
 ## v1.0.0 (6 December 2026)
 
 First release of the Student Support Case Management System.
