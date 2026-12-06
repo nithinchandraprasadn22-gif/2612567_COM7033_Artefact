@@ -4,6 +4,7 @@ COM7033 Secure Software Development, Assessment 1
 
 - **Student:** NENAVATH NITHIN CHANDRA PRASAD
 - **Student ID:** 2612567
+- **Repository:** https://github.com/nithinchandraprasadn22-gif/2612567_COM7033_Artefact
 
 A secure Flask web application that lets university students ask for support (academic, financial,
 wellbeing, disability, accommodation or other) and lets the Student Support Service manage those cases
@@ -54,7 +55,19 @@ openly in `docs/07_Evaluation_Report.md`.
 
 ## 3. Quick start (local, for marking)
 
-Requirements: Python 3.12. Commands are the same on Windows (use `.venv\Scripts\activate`) and Linux/macOS.
+Requirements: Python 3.12 and Git. The commands are the same on Windows and Linux/macOS, except where
+a comment says otherwise.
+
+**Step 1: get the code**
+
+```bash
+git clone https://github.com/nithinchandraprasadn22-gif/2612567_COM7033_Artefact.git
+cd 2612567_COM7033_Artefact
+```
+
+Or unzip `2612567_COM7033_Artefact.zip` and open a terminal in the `2612567_COM7033_Artefact` folder.
+
+**Step 2: install, create the databases and run**
 
 ```bash
 python -m venv .venv
@@ -65,6 +78,9 @@ flask --app wsgi init-db                    # creates instance/identity.db, case
 flask --app wsgi seed-demo                  # loads synthetic demo users and cases
 flask --app wsgi run                        # open http://127.0.0.1:5000
 ```
+
+Press `Ctrl+C` to stop the server. Next time, only activate the virtual environment and run
+`flask --app wsgi run`; the databases and the `.env` file are kept.
 
 ### Demo accounts (synthetic data, development only)
 
@@ -83,6 +99,23 @@ production configuration, so these passwords can never exist on a live system.
 Things to try: log in as Asha and change the case number in the address bar to `3` (Ben's case) to see
 the "Page not found" response; enter a wrong password five times for Lee to see the lockout; log in as
 the administrator and use **Audit log > Verify integrity**.
+
+### Resetting the demo data
+
+Stop the server, delete the `instance` folder, then run `flask --app wsgi init-db` and
+`flask --app wsgi seed-demo` again. Keep the `.env` file: the encrypted case text can only be read
+with the key that encrypted it, so never delete `.env` while the databases still exist.
+
+### Common problems
+
+| Message or problem | What to do |
+|---|---|
+| `Unsafe configuration: SECRET_KEY must be set ...` | The `.env` file is missing. Run `python scripts/generate_keys.py`. |
+| `seed-demo is disabled with the production configuration.` | `.env` must contain `FLASK_CONFIG=development` (the key script writes this line). |
+| `Demo data is already loaded.` | The demo data exists already. To start again, see "Resetting the demo data". |
+| PowerShell refuses to run `activate` | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in that window only, or use Command Prompt. |
+| Port 5000 is already in use | Run `flask --app wsgi run --port 5001` and open `http://127.0.0.1:5001`. |
+| "Form expired" after submitting a form | The page was open too long or the server was restarted. Refresh the page and submit again. |
 
 ## 4. Running the tests and scans
 
@@ -120,27 +153,51 @@ described in `docs/06_Deployment_Guide.md`.
 ## 6. Project structure
 
 ```
-app/
-  __init__.py        application factory, session hooks, error pages
-  config.py          production / development / testing settings and start-up checks
-  extensions.py      Flask-Login, CSRFProtect, Flask-Limiter, CSP and other header settings
-  constants.py       allow-lists: roles, categories, statuses, audit actions
-  db.py              connections to the three databases
-  audit.py           append-only HMAC-chained audit service
-  cli.py             administration commands
-  views.py           shared data for the staff/admin case page
-  security/          passwords, crypto, decorators (RBAC), permissions (IDOR), redirects
-  models/            users.py and cases.py repositories (the only place with SQL)
-  forms/             WTForms classes
-  auth/ main/ student/ staff/ casework/ admin/   blueprints
-  schema/            identity.sql, cases.sql, audit.sql
-  templates/ static/ Jinja2 templates and the stylesheet (no JavaScript)
-tests/               unit, integration, security (STRIDE) and e2e tests
-scripts/             generate_keys.py, capture_screenshots.py, create_github_issues.sh
-docs/                SSDLC documents, diagrams, screenshots and test evidence
-serve.py             production server (Waitress)
-wsgi.py              entry point for the flask command and WSGI servers
+2612567_COM7033_Artefact/
+  app/                          the Flask application
+    __init__.py                 application factory, session hooks, error pages
+    config.py                   production / development / testing settings and start-up checks
+    extensions.py               Flask-Login, CSRFProtect, Flask-Limiter, CSP and other header settings
+    constants.py                allow-lists: roles, categories, statuses, audit actions
+    db.py                       connections to the three databases
+    audit.py                    append-only, HMAC-chained audit service
+    cli.py                      administration commands (flask --app wsgi ...)
+    utils.py                    time helpers (stored in UTC, shown in UK time)
+    views.py                    shared data for the staff and admin case page
+    security/                   passwords.py, crypto.py, decorators.py (RBAC),
+                                permissions.py (object-level checks), redirects.py
+    models/                     users.py and cases.py repositories (the only place with SQL)
+    forms/                      auth_forms.py, case_forms.py, admin_forms.py (WTForms)
+    auth/ main/ student/        blueprints: routes only, no SQL
+    staff/ casework/ admin/
+    schema/                     identity.sql, cases.sql, audit.sql
+    templates/                  Jinja2 templates: base layout, macros, one folder per role, error pages
+    static/css/app.css          the stylesheet (the site uses no JavaScript)
+  tests/
+    conftest.py                 shared fixtures (fresh temporary databases for every test)
+    unit/                       91 unit tests
+    integration/                34 route, workflow and CLI tests
+    security/                   88 STRIDE tests, one file per category
+    e2e/                        7 Playwright browser journeys
+  scripts/
+    generate_keys.py            creates .env with fresh random keys
+    capture_screenshots.py      regenerates docs/screenshots
+    create_github_issues.sh     creates the tracked work items as GitHub issues
+  docs/                         SSDLC documents 00 to 07 and the issue tracker
+    diagrams/                   draw.io sources and PNG exports
+    screenshots/                screenshots of the running application
+    evidence/                   saved test, coverage and scan output
+  wsgi.py                       entry point for the flask command and WSGI servers
+  serve.py                      production server (Waitress)
+  requirements.txt              pinned runtime packages
+  requirements-dev.txt          test and scan tools
+  .env.example                  the environment variables the app needs (no real values)
+  pytest.ini, .coveragerc       test and coverage settings
+  CHANGELOG.md                  release notes
 ```
+
+Created on your machine and never committed (see `.gitignore`): `.env`, `instance/` (the three
+databases), `logs/` and `.venv/`.
 
 ## 7. Documentation (SSDLC)
 
@@ -161,3 +218,5 @@ Development used `main` (releases), `develop` (integration) and short-lived `fea
 branches merged with `--no-ff` merge commits, so each feature is visible in the history
 (`git log --graph --oneline --all`). Work items are listed in `docs/issue_tracker.md`;
 `scripts/create_github_issues.sh` creates them as GitHub issues after the repository is pushed.
+The repository is published at https://github.com/nithinchandraprasadn22-gif/2612567_COM7033_Artefact, where the
+same work items are on the Issues tab.
