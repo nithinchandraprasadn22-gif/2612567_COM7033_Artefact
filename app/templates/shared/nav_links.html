@@ -12,4 +12,10 @@
 {% if current_user.is_staff %}
   {{ nav('staff.dashboard', 'My cases', 'staff.') }}
 {% endif %}
+{% if current_user.is_admin %}
+  {{ nav('admin.dashboard', 'Overview') }}
+  {{ nav('admin.cases', 'Cases', 'admin.case') }}
+  {{ nav('admin.users', 'Users', 'admin.user') }}
+  {{ nav('admin.audit_log', 'Audit log', 'admin.audit') }}
+{% endif %}
 {{ nav('main.account', 'My account') }}

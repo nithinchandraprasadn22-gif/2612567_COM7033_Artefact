@@ -98,6 +98,7 @@ def _init_extensions(app):
 
 
 def _register_blueprints(app):
+    from .admin import bp as admin_bp
     from .auth import bp as auth_bp
     from .casework import bp as casework_bp
     from .main import bp as main_bp
@@ -109,6 +110,7 @@ def _register_blueprints(app):
     app.register_blueprint(student_bp)
     app.register_blueprint(staff_bp)
     app.register_blueprint(casework_bp)
+    app.register_blueprint(admin_bp)
 
 
 def _register_hooks(app):
@@ -191,12 +193,11 @@ def _register_template_helpers(app):
     app.add_template_filter(lambda v: format_datetime(v, tz_name), "datetime")
     app.add_template_filter(lambda v: format_date(v, tz_name), "date")
 
-    @app.context_processor
-    def inject_constants():
-        return {
-            "ROLE_LABELS": constants.ROLE_LABELS,
-            "STATUSES": constants.STATUSES,
-            "CATEGORIES": constants.CATEGORIES,
-            "SPECIAL_CATEGORIES": constants.SPECIAL_CATEGORY_CATEGORIES,
-            "IDLE_MINUTES": app.config["SESSION_IDLE_TIMEOUT_MINUTES"],
-        }
+    # Fixed values as Jinja globals, so imported macros can use them too.
+    app.jinja_env.globals.update(
+        ROLE_LABELS=constants.ROLE_LABELS,
+        STATUSES=constants.STATUSES,
+        CATEGORIES=constants.CATEGORIES,
+        SPECIAL_CATEGORIES=constants.SPECIAL_CATEGORY_CATEGORIES,
+        IDLE_MINUTES=app.config["SESSION_IDLE_TIMEOUT_MINUTES"],
+    )

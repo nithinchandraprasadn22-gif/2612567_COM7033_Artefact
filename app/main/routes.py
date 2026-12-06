@@ -33,7 +33,7 @@ def dashboard():
         return redirect(url_for("student.dashboard"))
     if current_user.is_staff:
         return redirect(url_for("staff.dashboard"))
-    return redirect(url_for("main.account"))
+    return redirect(url_for("admin.dashboard"))
 
 
 @bp.route("/account")
