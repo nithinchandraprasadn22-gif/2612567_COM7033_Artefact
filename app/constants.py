@@ -80,7 +80,9 @@ AUDIT_ACCOUNT_LOCKED = "account_locked"
 AUDIT_LOGOUT = "logout"
 AUDIT_SESSION_EXPIRED = "session_expired"
 AUDIT_REGISTER = "register"
-AUDIT_PASSWORD_CHANGED = "password_changed"
+# Bandit B105 flags the next two names because they contain "password".
+# They are audit action labels, not secrets, so the finding is suppressed.
+AUDIT_PASSWORD_CHANGED = "password_changed"  # nosec B105
 AUDIT_CASE_CREATED = "case_created"
 AUDIT_CASE_VIEWED = "case_viewed"
 AUDIT_CASE_STATUS_CHANGED = "case_status_changed"
@@ -94,7 +96,7 @@ AUDIT_ROLE_CHANGED = "role_changed"
 AUDIT_USER_DEACTIVATED = "user_deactivated"
 AUDIT_USER_ACTIVATED = "user_activated"
 AUDIT_ACCOUNT_UNLOCKED = "account_unlocked"
-AUDIT_PASSWORD_RESET = "password_reset_by_admin"
+AUDIT_PASSWORD_RESET = "password_reset_by_admin"  # nosec B105
 AUDIT_ACCESS_DENIED = "access_denied"
 AUDIT_DATA_EXPORT = "data_export"
 AUDIT_AUDIT_VERIFIED = "audit_verified"
