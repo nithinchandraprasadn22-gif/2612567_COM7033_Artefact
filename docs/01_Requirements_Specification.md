@@ -219,7 +219,7 @@ they were disclosed, changed or lost. Extra attributes that the system needs are
 | Course | identity.db | Confidential (personal data) | Linked to an identified person | As above |
 | Email (login name) | identity.db | Confidential (personal data) | Contact and login identifier | Not shown to other students |
 | Support Request ID (reference) | cases.db | Internal | Not personal on its own | Random-looking sequence, no personal data inside |
-| Support Category | cases.db | Sensitive. Wellbeing and Disability reveal **special category data** (health) under UK GDPR Article 9 | Category alone can show that a student has a health condition or disability | Access control on every query; plaintext only so that staff can filter and report (see residual risk R-12) |
+| Support Category | cases.db | Sensitive. Wellbeing and Disability reveal **special category data** (health) under UK GDPR Article 9(1); the ICO treats information about disability and mental health as health data (ICO, n.d.) | Category alone can show that a student has a health condition or disability | Access control on every query; plaintext only so that staff can filter and report (see residual risk R-12) |
 | Support Request Description | cases.db | **Highly confidential, special category** | Free text that may contain health, disability, family or money details | **Encrypted at rest (Fernet)**, shown only to owner, assigned staff and admin |
 | Submission Date | cases.db | Internal | Operational | Normal access control |
 | Case Status | cases.db | Internal | Workflow state; integrity matters | Allow-list of four values |
@@ -235,7 +235,7 @@ they were disclosed, changed or lost. Extra attributes that the system needs are
 | Audit log entries (actor, action, time, target, outcome, IP address) | audit.db | Confidential (contains IP address and user IDs) | Evidence for investigations | Append-only, hash-chained, admin read-only, no case content |
 | SECRET_KEY, FIELD_ENCRYPTION_KEYS | Environment / `.env` | **Secret** | Signs sessions and protects encrypted data | Never in code or Git; production refuses to start without them |
 
-Data that is **not** collected, following data minimisation: date of birth, home address,
+Data that is **not** collected, following data minimisation (UK GDPR Article 5(1)(c)): date of birth, home address,
 phone number, nationality, medical documents and file uploads.
 
 ## 8. Security requirements (derived from business needs and CIA)
@@ -292,8 +292,10 @@ phone number, nationality, medical documents and file uploads.
 
 ## 10. Threat summary (STRIDE)
 
-The full threat model with trust boundaries is in the Design Document, Section 6. The threats
-used for traceability are listed here.
+The full threat model with trust boundaries is in the Design Document, Section 6. STRIDE groups threats
+into six categories, each attacking one security property: authentication, integrity, non-repudiation,
+confidentiality, availability and authorisation (Microsoft, n.d.; Microsoft, 2025). The threats used for
+traceability are listed here.
 
 | ID | STRIDE | Threat (business process) |
 |---|---|---|
@@ -325,6 +327,8 @@ used for traceability are listed here.
 ## 11. Requirements Traceability Matrix
 
 The matrix runs **scenario → business need → threat → security requirement → mitigation → test**.
+Tracing threats through to requirements and code is recommended because many threat analysis methods
+stop at a list of threats (Tuma, Calikli and Scandariato, 2018, section 4.1).
 Test IDs are defined in the Test Plan (`docs/04_Test_Plan.md`) and each one names the pytest test
 that checks it. Mitigation locations are given as module paths in the source code.
 
@@ -362,3 +366,15 @@ that checks it. Mitigation locations are given as module paths in the source cod
 These requirements were used as the input for the Project Plan, the Design Document and the
 Test Plan. Any requirement that could not be met in version 1.0 is recorded as a residual risk
 in the Evaluation Report rather than removed from this document.
+
+## References
+
+ICO (n.d.) *What is special category data?* Information Commissioner's Office. Available at: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/what-is-special-category-data/ (Accessed: 6 December 2026).
+
+Microsoft (n.d.) *Microsoft Threat Modeling Tool threats*. Microsoft Learn. Available at: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats (Accessed: 6 December 2026).
+
+Microsoft (2025) *Threat modeling framework*. Microsoft Learn training module. Available at: https://learn.microsoft.com/en-us/training/modules/tm-use-a-framework-to-identify-threats-and-find-ways-to-reduce-or-eliminate-risk/1b-threat-modeling-framework (Accessed: 6 December 2026).
+
+Tuma, K., Calikli, G. and Scandariato, R. (2018) 'Threat analysis of software systems: a systematic literature review', *Journal of Systems and Software*, 144, pp. 275-294. doi:10.1016/j.jss.2018.06.073.
+
+UK GDPR (2016) *Regulation (EU) 2016/679 as retained in UK law (United Kingdom General Data Protection Regulation)*, Articles 5, 6, 7, 9, 13, 15, 25, 30 and 32. Available at: https://www.legislation.gov.uk/eur/2016/679/contents (Accessed: 6 December 2026).
