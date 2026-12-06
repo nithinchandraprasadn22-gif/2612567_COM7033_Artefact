@@ -31,3 +31,4 @@ python-dotenv==1.2.4
 
 # Production WSGI server (works on Windows and Linux)
 waitress==3.0.2
+tzdata==2026.6
