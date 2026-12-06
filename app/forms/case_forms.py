@@ -7,6 +7,7 @@ category "Admin" is rejected. Length limits stop very large inputs.
 
 from flask_wtf import FlaskForm
 from wtforms import BooleanField, SelectField, StringField, SubmitField, TextAreaField
+from wtforms.fields.choices import SelectChoice
 from wtforms.validators import DataRequired, Length, Optional
 
 from ..constants import CATEGORIES, STATUSES
@@ -20,7 +21,7 @@ MESSAGE_MAX = 2000
 class CaseForm(FlaskForm):
     category = SelectField(
         "Support category",
-        choices=[("", "Choose a category")] + [(c, c) for c in CATEGORIES],
+        choices=[SelectChoice("", "Choose a category")] + [SelectChoice(c, c) for c in CATEGORIES],
         validators=[DataRequired(message="Choose the category that fits best.")],
     )
     subject = StringField(
@@ -51,7 +52,7 @@ class ReplyForm(FlaskForm):
 
 
 class StatusForm(FlaskForm):
-    status = SelectField("New status", choices=[(s, s) for s in STATUSES], validators=[DataRequired()])
+    status = SelectField("New status", choices=[SelectChoice(s, s) for s in STATUSES], validators=[DataRequired()])
     message = TextAreaField(
         "Message to the student (optional)",
         filters=[strip_whitespace],

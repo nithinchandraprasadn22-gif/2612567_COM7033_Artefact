@@ -5,12 +5,13 @@ Each one was chosen for a specific threat (see docs/03_Design_Document.md):
 - CSRFProtect   -> spoofing/tampering: CSRF tokens on every POST form
 - Flask-Limiter -> denial of service and password guessing: rate limits
 - Talisman      -> information disclosure/elevation: security headers and CSP
+  (Talisman keeps its settings on the object itself, so create_app() makes
+  one Talisman per app instead of sharing a module-level instance.)
 """
 
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_login import LoginManager
-from flask_talisman import Talisman
 from flask_wtf.csrf import CSRFProtect
 
 login_manager = LoginManager()
@@ -19,7 +20,6 @@ csrf = CSRFProtect()
 # address is restored by ProxyFix (see create_app), so all users do not
 # share one counter.
 limiter = Limiter(key_func=get_remote_address)
-talisman = Talisman()
 
 # Content Security Policy: the browser may only load scripts, styles, fonts
 # and images from our own origin. There is no inline JavaScript in any

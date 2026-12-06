@@ -89,8 +89,12 @@ def init_schema(app):
         path.parent.mkdir(parents=True, exist_ok=True)
         conn = _connect(str(path))
         try:
-            conn.executescript((SCHEMA_DIR / schema_file).read_text(encoding="utf-8"))
-            conn.commit()
+            # One transaction per schema file: all tables, indexes and
+            # triggers are created together (or not at all), and the disk is
+            # synced once instead of once per statement, which made start-up
+            # about ten times slower on Windows.
+            schema = (SCHEMA_DIR / schema_file).read_text(encoding="utf-8")
+            conn.executescript("BEGIN;\n" + schema + "\nCOMMIT;")
         finally:
             conn.close()
 

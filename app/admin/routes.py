@@ -10,6 +10,7 @@ from datetime import timedelta
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user
+from wtforms.fields.choices import SelectChoice
 
 from .. import audit
 from ..audit import record_event
@@ -50,7 +51,8 @@ def _temporary_password():
 def _staff_choices():
     """Active caseworkers, with an empty first option so that nobody is
     assigned by accident. Value 0 fails DataRequired on submit."""
-    return [(0, "Choose a caseworker")] + [(s.id, s.full_name) for s in user_repo.list_active_staff()]
+    return [SelectChoice(0, "Choose a caseworker")] + [SelectChoice(s.id, s.full_name)
+                                                       for s in user_repo.list_active_staff()]
 
 
 # ---------------------------------------------------------------------------
