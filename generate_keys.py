@@ -3,8 +3,8 @@
 """Create a local .env file with fresh random secrets.
 
 Usage:
-    python scripts/generate_keys.py            # writes .env for local development
-    python scripts/generate_keys.py --print    # only prints production values
+    python generate_keys.py            # writes .env for local development
+    python generate_keys.py --print    # only prints production values
 
 Why a script: secrets must never be typed into the code or committed to
 Git. This script uses the operating system's secure random generator
@@ -22,7 +22,7 @@ from pathlib import Path
 
 from cryptography.fernet import Fernet
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent  # project root, where .env belongs
 
 
 def build_values():

@@ -4,7 +4,7 @@
 
 Run behind an HTTPS reverse proxy (nginx, Caddy or IIS). The app itself
 listens only on 127.0.0.1 by default, so it cannot be reached directly
-from the network without TLS. See docs/06_Deployment_Guide.md.
+from the network without TLS. See README section 5.
 
     FLASK_CONFIG=production BEHIND_PROXY=1 python serve.py
 """
