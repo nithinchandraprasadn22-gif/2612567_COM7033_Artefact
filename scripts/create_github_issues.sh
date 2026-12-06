@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 # Creates the work items from docs/issue_tracker.md as GitHub issues and closes
 # them as completed, so the GitHub Issues tab mirrors the tracked work.
 # Run once, after pushing the repository and logging in with: gh auth login

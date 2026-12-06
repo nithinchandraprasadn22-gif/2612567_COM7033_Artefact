@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """Shared pages: home, privacy notice, dashboard redirect and account."""
 
 from flask import Blueprint, flash, redirect, render_template, session, url_for

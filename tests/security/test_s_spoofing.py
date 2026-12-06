@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """STRIDE - Spoofing. Can someone pretend to be another user?
 (ST-01, ST-02, ST-04, ST-05, ST-06, ST-07, ST-08, ST-09, ST-26)"""
 

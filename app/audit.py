@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """Tamper-evident audit log (accountability and non-repudiation).
 
 The client's main complaints were "poor auditing" and "security concerns".

@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """Password hashing and password policy.
 
 Hashing: bcrypt, as taught in the module (bcrypt.hashpw with gensalt).

@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """STRIDE - Repudiation. Can someone deny what they did, or hide it?
 (ST-20 and the audit coverage of every important action)"""
 
