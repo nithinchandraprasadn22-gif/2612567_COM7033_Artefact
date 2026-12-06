@@ -34,8 +34,7 @@ administrator assigns it to a caseworker, and the caseworker works on it, asks t
 information when needed (**Awaiting Student**) and closes it. Closed cases are archived (read-only) and
 purged after the retention period. Every step is written to the audit log.
 
-The draw.io sources (`.drawio`) are next to the PNG files and open in https://app.diagrams.net. The use
-case, ER and data flow (trust boundary) diagrams are in `webapp_documentation/diagrams/`.
+The draw.io sources (`.drawio`) are next to the PNG files and open in https://app.diagrams.net.
 
 ## 1. Features by role
 
@@ -164,6 +163,7 @@ pip-audit -r requirements.txt
 | `tests/e2e/` | 7 Playwright journeys in headless Chromium with CSRF switched on |
 
 Every test uses fresh temporary databases, so the tests never touch the demo data in `instance/`.
+The saved output of the last full run is in `evidence/` (see section 7).
 
 ## 5. Administration commands and production use
 
@@ -188,9 +188,6 @@ Running in production (short form):
    set `TRUSTED_PROXY` to its address.
 5. Back up the `instance` folder regularly and keep the keys apart from the backups. Schedule
    `flask --app wsgi verify-audit` daily and `flask --app wsgi purge-archived` monthly.
-
-The full guide (service account, reverse proxy with TLS, backups, monitoring, key rotation and
-incident response) is `webapp_documentation/06_Deployment_Guide.md`.
 
 ## 6. Project structure
 
@@ -224,10 +221,7 @@ incident response) is `webapp_documentation/06_Deployment_Guide.md`.
   diagrams/
     architecture.png            architecture diagram (draw.io source: architecture.drawio)
     website_workflow.png        website workflow diagram (draw.io source: website_workflow.drawio)
-  webapp_documentation/         SSDLC documents 00 to 07 and the issue tracker
-    diagrams/                   all five diagrams (draw.io sources and PNG exports)
-    screenshots/                screenshots of the running application (used in the Test Report)
-    evidence/                   saved test, coverage and scan output
+  evidence/                     saved output of the last test and scan run (section 7)
   generate_keys.py              creates .env with fresh random keys
   wsgi.py                       entry point for the flask command and WSGI servers
   serve.py                      production server (Waitress)
@@ -240,19 +234,21 @@ incident response) is `webapp_documentation/06_Deployment_Guide.md`.
 Created on your machine and never committed (see `.gitignore`): `.env`, `instance/` (the three
 databases), `logs/` and `.venv/`.
 
-## 7. Web application documentation (SSDLC)
+## 7. Test evidence
 
-| Stage | Document in `webapp_documentation/` |
-|---|---|
-| Requirements analysis | `01_Requirements_Specification.md` (stakeholders, use cases, user stories, functional, security and ethical requirements, data classification, traceability matrix) |
-| Planning | `02_Project_Plan_and_Risk_Assessment.md` and `issue_tracker.md` |
-| Design | `03_Design_Document.md` (architecture, use case, workflow, ER and DFD diagrams, STRIDE threat model, database design) |
-| Testing | `04_Test_Plan.md`, `05_Test_Report.md`, `evidence/`, `screenshots/` |
-| Deployment | `06_Deployment_Guide.md` |
-| Evaluation and maintenance | `07_Evaluation_Report.md` (residual risks, trade-offs, ethics and compliance) |
-| Submission checklist | `00_Submission_Checklist.md` |
+Saved output of the last full run on this version, in `evidence/`:
 
-The AI use statement is submitted separately on Moodle.
+| File | Content | Result |
+|---|---|---|
+| `pytest_full_output.txt` | Every test by name, with the coverage table | 220 passed, 0 failed |
+| `junit_results.xml` | The same run in JUnit XML format | 220 tests, 0 failures, 0 errors |
+| `coverage_summary.txt` | Line and branch coverage of `app/`, file by file | 99 percent branch-weighted |
+| `bandit_report.txt` | Static security scan of `app/`, `generate_keys.py`, `serve.py`, `wsgi.py` | No issues identified |
+| `pip_audit_runtime.txt` | Known-vulnerability check of `requirements.txt` | No known vulnerabilities |
+| `pip_audit_dev.txt` | Known-vulnerability check of `requirements-dev.txt` | No known vulnerabilities |
+
+The SSDLC documents (requirements specification, project plan, design document, test plan and report,
+deployment guide and evaluation report) and the AI use statement are submitted separately on Moodle.
 
 ## 8. Version control
 
