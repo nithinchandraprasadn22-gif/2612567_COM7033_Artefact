@@ -405,12 +405,15 @@ def export_for_student(student_user_id):
 
 
 def purge_archived_before(cutoff_iso):
-    """Delete archived cases archived before the cutoff (storage limitation).
+    """Delete cases archived at or before the cutoff (storage limitation).
     History and notes go with them (ON DELETE CASCADE). Returns the list of
-    (id, reference) removed so each can be audited."""
+    (id, reference) removed so each can be audited.
+
+    "At or before" matters because stored times have one-second precision:
+    with --days 0 a case archived in the same second must still be removed."""
     conn = get_cases_db()
     rows = conn.execute(
-        "SELECT id, reference FROM cases WHERE is_archived = 1 AND archived_at < ?", (cutoff_iso,)
+        "SELECT id, reference FROM cases WHERE is_archived = 1 AND archived_at <= ?", (cutoff_iso,)
     ).fetchall()
     with transaction(conn):
         for r in rows:
