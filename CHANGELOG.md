@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.0 (6 December 2026)
+
+- Every source file (Python, templates, stylesheet, SQL and shell script) starts with the author's name and Student ID.
+- README: repository link, clone and run steps, demo data reset, common problems and the full project structure.
+- The AI use statement is submitted separately on Moodle and is no longer kept in the repository.
+- Commit references in the documents match the published history.
+- Test and scan evidence re-run on this version: 220 tests passed, 99 percent coverage, Bandit and pip-audit clean.
+- No change to application behaviour.
+
 ## v1.0.2 (6 December 2026)
 
 - Corrected two branch names in `docs/issue_tracker.md` and `scripts/create_github_issues.sh` (ISS-11 and ISS-17 named branches that were never created).
@@ -32,9 +41,9 @@ First release of the Student Support Case Management System.
 - Bandit and pip-audit clean
 
 ### Fixed during development (found by testing)
-- CLI commands outside an application context (`4cfb69b`)
-- Student accounts without Student ID from the admin form (`c0c74a2`)
-- Retention purge boundary of one second (`59df598`)
-- Shared Talisman settings between apps (`77848bd`)
-- Slow schema creation (`f38e51b`)
-- Forwarded headers dropped by Waitress behind a proxy (`42dfbd2`)
+- CLI commands outside an application context (`4856a11`)
+- Student accounts without Student ID from the admin form (`106abb5`)
+- Retention purge boundary of one second (`0cee82b`)
+- Shared Talisman settings between apps (`c12d769`)
+- Slow schema creation (`8f83960`)
+- Forwarded headers dropped by Waitress behind a proxy (`10bd5ef`)

@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """Authentication routes: register, log in and log out.
 
 Threats handled here (see the STRIDE table in the Design Document):

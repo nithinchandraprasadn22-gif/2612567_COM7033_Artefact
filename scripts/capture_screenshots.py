@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """Capture real screenshots of the running application for the documents.
 
 It starts the app on 127.0.0.1 with temporary databases and the synthetic

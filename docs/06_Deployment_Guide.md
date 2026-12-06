@@ -283,4 +283,4 @@ platform's secret store.
 
 The last check found a real defect: Waitress removes forwarded headers unless the sender is a trusted
 proxy, so the app could not see that requests were HTTPS. `serve.py` was fixed to trust only
-`TRUSTED_PROXY` (commit `42dfbd2`).
+`TRUSTED_PROXY` (commit `10bd5ef`).

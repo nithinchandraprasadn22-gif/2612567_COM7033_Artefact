@@ -1,3 +1,5 @@
+-- NENAVATH NITHIN CHANDRA PRASAD
+-- STUDENT ID-2612567
 -- identity.db: user accounts, roles and credentials only.
 -- Kept apart from case data so that a bug in case handling cannot read
 -- password hashes (data segregation, least privilege).

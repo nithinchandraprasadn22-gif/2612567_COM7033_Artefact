@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """Forms for login, registration and password change.
 
 Notice that the registration form has NO role field. The role of a

@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """STRIDE - Elevation of privilege. Can someone gain rights they should not have?
 (ST-13, ST-14, ST-18, ST-21, ST-25)"""
 

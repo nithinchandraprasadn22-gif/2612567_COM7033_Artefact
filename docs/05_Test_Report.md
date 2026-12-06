@@ -16,7 +16,7 @@
 | Run time | 76.4 seconds (about 20 seconds of this is the browser tests) |
 | Statement coverage of `app/` | 1662 of 1676 statements (99 percent with branches) |
 | Branch coverage | 313 of 328 branches fully covered; overall branch-weighted total **99 percent** |
-| Bandit (static analysis, 2705 lines) | **0** high, **0** medium, **0** low after triage (2 low false positives suppressed with a reason) |
+| Bandit (static analysis, 2823 lines) | **0** high, **0** medium, **0** low after triage (2 low false positives suppressed with a reason) |
 | pip-audit (runtime and development requirements) | **No known vulnerabilities found** |
 | STRIDE threats with at least one passing test | **24 of 24** (T-01 to T-24) |
 | Defects found by testing and fixed | **5** (Section 5) |
@@ -157,7 +157,7 @@ for a re-activation request sent twice. These were reviewed and judged low risk.
 
 | Tool | Scope | Result | Evidence |
 |---|---|---|---|
-| Bandit 1.9.4 | `app/`, `scripts/`, `serve.py`, `wsgi.py` (2705 lines) | First run: 2 low-severity B105 findings ("possible hardcoded password") on the audit action names `password_changed` and `password_reset_by_admin`. Both are labels, not secrets, so they were suppressed with `# nosec B105` and a comment. Final run: no issues | `docs/evidence/bandit_report.txt` |
+| Bandit 1.9.4 | `app/`, `scripts/`, `serve.py`, `wsgi.py` (2823 lines) | First run: 2 low-severity B105 findings ("possible hardcoded password") on the audit action names `password_changed` and `password_reset_by_admin`. Both are labels, not secrets, so they were suppressed with `# nosec B105` and a comment. Final run: no issues | `docs/evidence/bandit_report.txt` |
 | pip-audit 2.10.1 | `requirements.txt` and `requirements-dev.txt` | No known vulnerabilities found | `docs/evidence/pip_audit_runtime.txt`, `docs/evidence/pip_audit_dev.txt` |
 
 All SQL in the code uses fixed query text with bound parameters, so Bandit's SQL injection check
@@ -170,11 +170,11 @@ Each defect was fixed on its own branch or commit, and the whole suite was run a
 
 | ID | Found by | Defect | Fix | Commit |
 |---|---|---|---|---|
-| D-1 | UT-11 | Admin could create a student account without a Student ID: the inline WTForms check never ran because `Optional()` stops the validator chain, and the database CHECK constraint then raised a server error | Rule moved to a form-level `validate()` | `c0c74a2` |
-| D-2 | IT-14 | `purge-archived --days 0` missed a case archived in the same second (one-second timestamps, `<` comparison) | Query changed to `<=` | `59df598` |
-| D-3 | ST-08 / ST-18 design review | The shared Talisman object kept the settings of the last app created, so a production app in the same process could change another app's headers | One Talisman instance per app | `77848bd` |
-| D-4 | Test run profiling | App start-up took about 1 second because each `CREATE` ran in its own transaction | Each schema runs in one transaction (start-up about 0.16 seconds) | `f38e51b` |
-| D-5 | UI review and IT-14 | CLI commands failed under the test CLI runner ("working outside of application context") | `with_appcontext` on every command | `4cfb69b` |
+| D-1 | UT-11 | Admin could create a student account without a Student ID: the inline WTForms check never ran because `Optional()` stops the validator chain, and the database CHECK constraint then raised a server error | Rule moved to a form-level `validate()` | `106abb5` |
+| D-2 | IT-14 | `purge-archived --days 0` missed a case archived in the same second (one-second timestamps, `<` comparison) | Query changed to `<=` | `0cee82b` |
+| D-3 | ST-08 / ST-18 design review | The shared Talisman object kept the settings of the last app created, so a production app in the same process could change another app's headers | One Talisman instance per app | `c12d769` |
+| D-4 | Test run profiling | App start-up took about 1 second because each `CREATE` ran in its own transaction | Each schema runs in one transaction (start-up about 0.16 seconds) | `8f83960` |
+| D-5 | UI review and IT-14 | CLI commands failed under the test CLI runner ("working outside of application context") | `with_appcontext` on every command | `4856a11` |
 
 Two problems were in the tests rather than the application and were corrected in the tests: an audit
 filter test used an email that really contained "%", and three end-to-end selectors matched two

@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """STRIDE - Information disclosure. Can someone see data they should not?
 (ST-10, ST-11, ST-12, ST-17, ST-19, ST-22)"""
 
