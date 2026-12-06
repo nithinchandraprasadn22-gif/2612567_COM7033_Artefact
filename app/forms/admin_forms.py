@@ -2,6 +2,7 @@
 
 from flask_wtf import FlaskForm
 from wtforms import SelectField, StringField, SubmitField
+from wtforms.fields.choices import SelectChoice
 from wtforms.validators import DataRequired, Email, Length, Optional, Regexp
 
 from ..constants import ROLE_LABELS, ROLE_STUDENT, ROLES, STAFF_ROLES
@@ -22,7 +23,7 @@ class AdminUserForm(FlaskForm):
         "Email address", filters=[strip_whitespace],
         validators=[DataRequired(), Length(max=254), Email(check_deliverability=False)],
     )
-    role = SelectField("Role", choices=[(r, ROLE_LABELS[r]) for r in ROLES], validators=[DataRequired()])
+    role = SelectField("Role", choices=[SelectChoice(r, ROLE_LABELS[r]) for r in ROLES], validators=[DataRequired()])
     student_number = StringField(
         "Student ID (students only)", filters=[strip_whitespace],
         validators=[Optional(), Regexp(STUDENT_ID_PATTERN, message="Student ID must be exactly 7 digits.")],
@@ -53,5 +54,5 @@ class AdminUserForm(FlaskForm):
 class RoleForm(FlaskForm):
     # Only staff <-> admin changes are offered. Student accounts belong to
     # students and are never promoted (separation of duties).
-    role = SelectField("New role", choices=[(r, ROLE_LABELS[r]) for r in STAFF_ROLES], validators=[DataRequired()])
+    role = SelectField("New role", choices=[SelectChoice(r, ROLE_LABELS[r]) for r in STAFF_ROLES], validators=[DataRequired()])
     submit = SubmitField("Change role")
