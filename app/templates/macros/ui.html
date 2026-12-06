@@ -1,0 +1,30 @@
+{# Small reusable interface pieces. #}
+
+{% macro status_badge(status, archived=False) -%}
+  {%- if archived -%}
+    <span class="badge badge-archived">Archived</span>
+  {%- else -%}
+    <span class="badge badge-{{ status|lower|replace(' ', '-') }}">{{ status }}</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro role_badge(role) -%}
+  <span class="badge badge-role">{{ ROLE_LABELS.get(role, role) }}</span>
+{%- endmacro %}
+
+{% macro pagination(page, total, per_page, endpoint, args) %}
+  {% set pages = ((total + per_page - 1) // per_page) if total else 1 %}
+  {% if pages > 1 %}
+  <nav class="pagination" aria-label="Pages">
+    <span class="muted small">Page {{ page }} of {{ pages }} ({{ total }} records)</span>
+    <span class="pages">
+      {% if page > 1 %}
+        <a class="btn btn-secondary btn-small" href="{{ url_for(endpoint, page=page - 1, **args) }}">Previous</a>
+      {% endif %}
+      {% if page < pages %}
+        <a class="btn btn-secondary btn-small" href="{{ url_for(endpoint, page=page + 1, **args) }}">Next</a>
+      {% endif %}
+    </span>
+  </nav>
+  {% endif %}
+{% endmacro %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{{ current_user.role_label }}</p>
+    <h1>My account</h1>
+    <p class="lead">Your account details and security settings.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('main.change_password') }}">Change password</a>
+  </div>
+</div>
+<div class="card">
+  <dl class="details">
+    <dt>Name</dt><dd>{{ current_user.full_name }}</dd>
+    <dt>Email</dt><dd>{{ current_user.email }}</dd>
+    <dt>Role</dt><dd>{{ current_user.role_label }}</dd>
+    {% if current_user.is_student %}
+    <dt>Student ID</dt><dd>{{ current_user.student_number }}</dd>
+    <dt>Course</dt><dd>{{ current_user.course }}</dd>
+    {% endif %}
+    <dt>Last login</dt><dd>{{ current_user.last_login_at|datetime }}</dd>
+    <dt>Password last changed</dt><dd>{{ current_user.password_changed_at|datetime }}</dd>
+  </dl>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{# Navigation links for the logged-in user's role. #}
+{% macro nav(endpoint, label, match=None) -%}
+  {%- set active = request.endpoint == endpoint or (match and request.endpoint and request.endpoint.startswith(match)) -%}
+  <li><a href="{{ url_for(endpoint) }}" {% if active %}aria-current="page"{% endif %}>{{ label }}</a></li>
+{%- endmacro %}
+{{ nav('main.account', 'My account', 'main.') }}

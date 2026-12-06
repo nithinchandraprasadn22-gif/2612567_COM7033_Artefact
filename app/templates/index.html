@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">University Student Support Service</p>
+    <h1>Ask for support and follow your request in one safe place</h1>
+    <p class="lead">Use this service to ask for help with your studies, money, wellbeing, a disability or your accommodation.
+      You can see the progress of your request at any time, and only the support team working on it can read the details.</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('auth.register') }}">Create a student account</a>
+      <a class="btn btn-secondary" href="{{ url_for('auth.login') }}">Log in</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <h2>How your information is protected</h2>
+    <ul>
+      <li>Only you, your assigned caseworker and the service managers can open your request.</li>
+      <li>The details you write are stored in encrypted form.</li>
+      <li>Every access to a case is recorded in a secure audit log.</li>
+      <li>You are logged out automatically after {{ IDLE_MINUTES }} minutes without activity.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="grid grid-3" aria-label="How it works">
+  <div class="card">
+    <p class="eyebrow">Step 1</p>
+    <h2>Tell us what you need</h2>
+    <p class="muted">Choose a category such as Academic, Financial, Wellbeing, Disability or Accommodation and describe the situation in your own words.</p>
+  </div>
+  <div class="card">
+    <p class="eyebrow">Step 2</p>
+    <h2>A caseworker is assigned</h2>
+    <p class="muted">A member of the Student Support team takes responsibility for your request and keeps you updated.</p>
+  </div>
+  <div class="card">
+    <p class="eyebrow">Step 3</p>
+    <h2>Follow the progress</h2>
+    <p class="muted">See the status (New, In Progress, Awaiting Student, Closed) and reply to messages from your caseworker.</p>
+  </div>
+</section>
+{% endblock %}
