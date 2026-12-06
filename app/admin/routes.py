@@ -47,6 +47,12 @@ def _temporary_password():
     return secrets.token_urlsafe(12)
 
 
+def _staff_choices():
+    """Active caseworkers, with an empty first option so that nobody is
+    assigned by accident. Value 0 fails DataRequired on submit."""
+    return [(0, "Choose a caseworker")] + [(s.id, s.full_name) for s in user_repo.list_active_staff()]
+
+
 # ---------------------------------------------------------------------------
 # Overview
 # ---------------------------------------------------------------------------
@@ -101,7 +107,7 @@ def case_detail(case_id):
     row = load_case_for(current_user, case_id)
     record_event(AUDIT_CASE_VIEWED, target_type="case", target_id=case_id)
     assign_form = AssignForm()
-    assign_form.staff_id.choices = [(s.id, s.full_name) for s in user_repo.list_active_staff()]
+    assign_form.staff_id.choices = _staff_choices()
     if row["assigned_staff_id"]:
         assign_form.staff_id.data = row["assigned_staff_id"]
     context = case_manage_context(
@@ -116,7 +122,7 @@ def case_detail(case_id):
 def assign_case(case_id):
     row = load_case_for(current_user, case_id)
     form = AssignForm()
-    form.staff_id.choices = [(s.id, s.full_name) for s in user_repo.list_active_staff()]
+    form.staff_id.choices = _staff_choices()
     if not form.validate_on_submit():
         flash("Please choose an active caseworker.", "error")
         return redirect(url_for("admin.case_detail", case_id=case_id))
