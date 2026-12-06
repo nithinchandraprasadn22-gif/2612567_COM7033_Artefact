@@ -27,7 +27,9 @@ added later. Four goals guided every decision:
 The application uses the **layered (tiered) architecture** taught in the module. Each layer has
 its own controls, so a failure in one layer is contained by the next.
 
-Diagram: `docs/diagrams/architecture_diagram.png` (source `architecture_diagram.drawio`).
+![Figure 1: Layered architecture with trust boundaries](diagrams/architecture_diagram.png)
+
+*Figure 1: Layered architecture and trust boundaries (draw.io source: `diagrams/architecture_diagram.drawio`).*
 
 | Layer | Components in SSCMS | Key security controls |
 |---|---|---|
@@ -83,14 +85,20 @@ and makes it simple to swap SQLite for another database later.
 
 ## 3. Use case model
 
-Diagram: `docs/diagrams/use_case_diagram.png`. Actors are Student, Staff and Administrator. The
+![Figure 2: UML use case diagram](diagrams/use_case_diagram.png)
+
+*Figure 2: UML use case diagram (source: `diagrams/use_case_diagram.drawio`).*
+
+Actors are Student, Staff and Administrator. The
 use cases UC-01 to UC-10 are described in the Requirements Specification, Section 4. "Log in" is
 included by every other use case, and "Record audit event" is included by every use case that
 changes or reads case data.
 
 ## 4. Workflow design (case lifecycle)
 
-Diagram: `docs/diagrams/workflow_diagram.png`.
+![Figure 3: Case lifecycle workflow](diagrams/workflow_diagram.png)
+
+*Figure 3: Case lifecycle workflow in swimlanes (source: `diagrams/workflow_diagram.drawio`).*
 
 A case moves through a fixed set of states. Only the transitions below are accepted; anything
 else is rejected by `app/models/cases.py`, so a tampered form cannot push a case into an invalid
@@ -137,7 +145,9 @@ server with three schemas and separate database users for least privilege) would
 
 ### 5.2 Entity relationship model
 
-Diagram: `docs/diagrams/er_diagram.png`.
+![Figure 4: Entity relationship diagram](diagrams/er_diagram.png)
+
+*Figure 4: Entity relationship diagram across the three databases (source: `diagrams/er_diagram.drawio`).*
 
 | Entity | Database | Key attributes | Relationships |
 |---|---|---|---|
@@ -195,7 +205,9 @@ Diagram: `docs/diagrams/er_diagram.png`.
 
 ### 6.1 Data flow diagram and trust boundaries
 
-Diagram: `docs/diagrams/dfd_trust_boundaries.png`.
+![Figure 5: Level 1 data flow diagram with trust boundaries](diagrams/dfd_trust_boundaries.png)
+
+*Figure 5: Level 1 data flow diagram with trust boundaries TB-1 to TB-4 (source: `diagrams/dfd_trust_boundaries.drawio`).*
 
 | Boundary | Between | What crosses it | Controls at the boundary |
 |---|---|---|---|
@@ -216,13 +228,15 @@ likelihood and impact, requirements). Threat IDs match the Requirements Specific
 |---|---|---|---|---|---|---|
 | E1 Student browser (external entity) | T-01, T-02 | | T-07 | | | |
 | E2 Staff / Admin browser (external entity) | T-01, T-02, T-03 | | T-07 | | | T-22 |
-| P1 Authentication process | T-01 | | T-07 | T-13 | T-16, T-18 | T-20, T-23 |
-| P2 Case management process | T-03 | T-05 | T-07 | T-09, T-10, T-12, T-15 | T-17 | T-21 |
-| P3 Admin management process | T-03 | T-05 | T-07 | | T-19 | T-21 |
+| P1 Authenticate and check session | T-01 | | T-07 | T-13 | T-16, T-18 | T-20, T-23 |
+| P2 Case management process (includes admin assignment and archive) | T-03 | T-05 | T-07 | T-09, T-10, T-12, T-15 | T-17 | T-21 |
+| P3 Account and role management process | T-03 | T-05 | T-07 | | T-19 | T-21 |
 | P4 Audit service | | T-06 | T-08 | T-14 | | |
-| DS1 identity.db | | T-04 | | T-11 | | |
-| DS2 cases.db | | T-04, T-06 | | T-11 | | |
-| DS3 audit.db | | T-06 | T-08 | T-14 | | |
+| P5 Maintenance commands (CLI) | T-01 | T-06 | T-07 | T-11 | | T-24 |
+| D1 identity.db | | T-04 | | T-11 | | |
+| D2 cases.db | | T-04, T-06 | | T-11 | | |
+| D3 audit.db | | T-06 | T-08 | T-14 | | |
+| D4 Environment / .env keys | | T-06 | | T-11 | | |
 | DF Browser to app (crosses TB-1) | | T-04 | | T-02 | T-16 | |
 | Third-party libraries | | | | | | T-24 |
 
