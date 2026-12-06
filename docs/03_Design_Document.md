@@ -242,6 +242,12 @@ likelihood and impact, requirements). Threat IDs match the Requirements Specific
 
 ### 6.3 Threats and mitigations
 
+Mitigations follow the OWASP Cheat Sheet Series for session management (session ID renewed at login,
+server-side idle and absolute timeouts), CSRF (synchronizer token pattern) and IDOR (an object-level
+check on every request, with the same 404 when existence is sensitive) (OWASP Cheat Sheet Series, n.d.-a;
+n.d.-b; n.d.-c). Access control gets the most layers because OWASP Top 10:2025 ranks Broken
+Access Control, which now includes IDOR and CSRF, as the first risk (OWASP, 2025).
+
 | Threat | Mitigation in the design | Requirement |
 |---|---|---|
 | T-01 Password guessing | bcrypt cost 12; policy; 5-attempt lockout for 15 minutes; 10 login attempts per minute per address; same error message for all failures; dummy hash check for unknown emails to keep timing similar | SR-01, SR-02, SR-03 |
@@ -319,3 +325,13 @@ likelihood and impact, requirements). Threat IDs match the Requirements Specific
 | What authentication occurs at each boundary? | Session check at TB-1; role and ownership checks at TB-2; only the repository layer can reach TB-3 |
 | How is data protected in transit and at rest? | TLS and HSTS in transit; Fernet field encryption and file permissions at rest |
 | How will failures be contained? | Separate databases; deny by default; generic errors; audit fallback to the application log |
+
+## References
+
+OWASP Cheat Sheet Series (n.d.-a) *Session Management Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html (Accessed: 6 December 2026).
+
+OWASP Cheat Sheet Series (n.d.-b) *Cross-Site Request Forgery Prevention Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html (Accessed: 6 December 2026).
+
+OWASP Cheat Sheet Series (n.d.-c) *Insecure Direct Object Reference Prevention Cheat Sheet*. Available at: https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html (Accessed: 6 December 2026).
+
+OWASP (2025) *OWASP Top 10:2025*. OWASP Foundation. Available at: https://top10.owasp.org/2025/ (Accessed: 6 December 2026).
