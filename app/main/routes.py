@@ -29,6 +29,8 @@ def privacy():
 @login_required
 def dashboard():
     """Send each role to its own home page."""
+    if current_user.is_student:
+        return redirect(url_for("student.dashboard"))
     return redirect(url_for("main.account"))
 
 

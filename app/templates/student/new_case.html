@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_field, render_checkbox %}
+{% block title %}New support request{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('student.dashboard') }}">My requests</a></p>
+<div class="grid layout-main-side">
+  <div class="card">
+    <p class="eyebrow">New request</p>
+    <h1>Ask for support</h1>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ render_field(form.category, required=True) }}
+      {{ render_field(form.subject, hint="A short title, for example: Extension request for coursework.", required=True, maxlength=120) }}
+      {{ render_field(form.description, hint="Between 20 and 4000 characters. Include only what the team needs to help you.", required=True, maxlength=4000, rows=8) }}
+      {{ render_checkbox(form.consent) }}
+      <button type="submit" class="btn">Submit request</button>
+    </form>
+  </div>
+  <aside class="card tint">
+    <h2>Who will see this?</h2>
+    <p>Only the caseworker assigned to your request and Student Support managers. The text you write is encrypted when it is stored.</p>
+    <p>Caseworkers may keep internal notes to help colleagues support you. You can read more in the <a href="{{ url_for('main.privacy') }}">privacy notice</a>.</p>
+    <h2>Health or disability information</h2>
+    <p>Requests in the Wellbeing and Disability categories may include health information. This is special category data, so we ask for your explicit consent before storing it.</p>
+    <h2>Urgent help</h2>
+    <p class="small">If you are in immediate danger call 999. Samaritans are available any time on 116 123.</p>
+  </aside>
+</div>
+{% endblock %}
