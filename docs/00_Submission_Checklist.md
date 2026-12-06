@@ -12,7 +12,7 @@ repository where it is met, so a marker can find the evidence quickly.
 |---|---|
 | GitHub repository with the artefact | This repository (`app/`, `wsgi.py`, `serve.py`) |
 | Documentation and project files | `docs/` (SSDLC documents, diagrams, screenshots, evidence) |
-| Clear commit history showing development and version control practice | `git log --graph --oneline --all`: `main`, `develop`, 14 `feature/` and 3 `fix/` branches merged with `--no-ff`, a `release/1.0.0` branch, tags `v1.0.0` and `v1.0.1`, detailed commit messages |
+| Clear commit history showing development and version control practice | `git log --graph --oneline --all`: `main`, `develop`, 14 `feature/` and 3 `fix/` branches merged with `--no-ff`, a `release/1.0.0` branch, tags `v1.0.0`, `v1.0.1` and `v1.0.2`, detailed commit messages |
 | AI use statement | `docs/08_AI_Use_Statement.md` |
 | Zipped copy for Moodle | `2612567_COM7033_Artefact.zip` (without `.env`, databases, virtual environment or caches) |
 
