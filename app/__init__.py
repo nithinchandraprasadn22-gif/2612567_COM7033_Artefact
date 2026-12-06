@@ -11,13 +11,14 @@ from pathlib import Path
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 from flask_login import current_user, logout_user
+from flask_talisman import Talisman
 from flask_wtf.csrf import CSRFError
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from . import constants, db
 from .config import get_config_class
 from .extensions import (CONTENT_SECURITY_POLICY, PERMISSIONS_POLICY, csrf,
-                         limiter, login_manager, talisman)
+                         limiter, login_manager)
 from .security import crypto
 from .utils import format_date, format_datetime, parse_iso, to_iso, utc_now
 
@@ -86,7 +87,7 @@ def _init_extensions(app):
     limiter.init_app(app)
 
     https = app.config["FORCE_HTTPS"]
-    talisman.init_app(
+    app.extensions["talisman"] = Talisman(
         app,
         force_https=https,
         strict_transport_security=https,
