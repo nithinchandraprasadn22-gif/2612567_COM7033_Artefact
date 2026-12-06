@@ -1,15 +1,15 @@
 Name                          Stmts   Miss Branch BrPart  Cover   Missing
 -------------------------------------------------------------------------
-app\__init__.py                 114      1     16      2    98%   30->34, 40
+app\__init__.py                 114      1     16      2    98%   32->36, 42
 app\admin\__init__.py             1      0      0      0   100%
-app\admin\routes.py             220      9     44      9    93%   147, 236, 240, 254, 260, 277, 292, 307, 341
-app\audit.py                     87      1     22      1    98%   161
+app\admin\routes.py             220      9     44      9    93%   149, 238, 242, 256, 262, 279, 294, 309, 343
+app\audit.py                     87      1     22      1    98%   163
 app\auth\__init__.py              1      0      0      0   100%
 app\auth\routes.py               90      0     24      0   100%
 app\casework\__init__.py          1      0      0      0   100%
-app\casework\routes.py           59      1     20      1    97%   29
-app\cli.py                      115      1     18      1    98%   187
-app\config.py                   102      1     14      1    98%   35
+app\casework\routes.py           59      1     20      1    97%   31
+app\cli.py                      115      1     18      1    98%   189
+app\config.py                   102      1     14      1    98%   37
 app\constants.py                 50      0      0      0   100%
 app\db.py                        51      0     10      0   100%
 app\extensions.py                 9      0      0      0   100%

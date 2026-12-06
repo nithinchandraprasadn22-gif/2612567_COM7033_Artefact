@@ -16,7 +16,7 @@
 | Run time | 76.4 seconds (about 20 seconds of this is the browser tests) |
 | Statement coverage of `app/` | 1662 of 1676 statements (99 percent with branches) |
 | Branch coverage | 313 of 328 branches fully covered; overall branch-weighted total **99 percent** |
-| Bandit (static analysis, 2705 lines) | **0** high, **0** medium, **0** low after triage (2 low false positives suppressed with a reason) |
+| Bandit (static analysis, 2823 lines) | **0** high, **0** medium, **0** low after triage (2 low false positives suppressed with a reason) |
 | pip-audit (runtime and development requirements) | **No known vulnerabilities found** |
 | STRIDE threats with at least one passing test | **24 of 24** (T-01 to T-24) |
 | Defects found by testing and fixed | **5** (Section 5) |
@@ -157,7 +157,7 @@ for a re-activation request sent twice. These were reviewed and judged low risk.
 
 | Tool | Scope | Result | Evidence |
 |---|---|---|---|
-| Bandit 1.9.4 | `app/`, `scripts/`, `serve.py`, `wsgi.py` (2705 lines) | First run: 2 low-severity B105 findings ("possible hardcoded password") on the audit action names `password_changed` and `password_reset_by_admin`. Both are labels, not secrets, so they were suppressed with `# nosec B105` and a comment. Final run: no issues | `docs/evidence/bandit_report.txt` |
+| Bandit 1.9.4 | `app/`, `scripts/`, `serve.py`, `wsgi.py` (2823 lines) | First run: 2 low-severity B105 findings ("possible hardcoded password") on the audit action names `password_changed` and `password_reset_by_admin`. Both are labels, not secrets, so they were suppressed with `# nosec B105` and a comment. Final run: no issues | `docs/evidence/bandit_report.txt` |
 | pip-audit 2.10.1 | `requirements.txt` and `requirements-dev.txt` | No known vulnerabilities found | `docs/evidence/pip_audit_runtime.txt`, `docs/evidence/pip_audit_dev.txt` |
 
 All SQL in the code uses fixed query text with bound parameters, so Bandit's SQL injection check
