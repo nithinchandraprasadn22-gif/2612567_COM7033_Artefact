@@ -152,7 +152,7 @@ wsgi.py              entry point for the flask command and WSGI servers
 | Testing | `docs/04_Test_Plan.md`, `docs/05_Test_Report.md`, `docs/evidence/`, `docs/screenshots/` |
 | Deployment | `docs/06_Deployment_Guide.md` |
 | Evaluation and maintenance | `docs/07_Evaluation_Report.md` |
-| AI use | `docs/08_AI_Use_Statement.md` |
+| AI use statement | Submitted separately on Moodle (not kept in this repository) |
 | Submission checklist | `docs/00_Submission_Checklist.md` |
 
 ## 8. Version control

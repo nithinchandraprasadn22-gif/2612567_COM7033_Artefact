@@ -32,9 +32,9 @@ First release of the Student Support Case Management System.
 - Bandit and pip-audit clean
 
 ### Fixed during development (found by testing)
-- CLI commands outside an application context (`4cfb69b`)
-- Student accounts without Student ID from the admin form (`c0c74a2`)
-- Retention purge boundary of one second (`59df598`)
-- Shared Talisman settings between apps (`77848bd`)
-- Slow schema creation (`f38e51b`)
-- Forwarded headers dropped by Waitress behind a proxy (`42dfbd2`)
+- CLI commands outside an application context (`4856a11`)
+- Student accounts without Student ID from the admin form (`106abb5`)
+- Retention purge boundary of one second (`0cee82b`)
+- Shared Talisman settings between apps (`c12d769`)
+- Slow schema creation (`8f83960`)
+- Forwarded headers dropped by Waitress behind a proxy (`10bd5ef`)

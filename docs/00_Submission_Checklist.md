@@ -12,8 +12,8 @@ repository where it is met, so a marker can find the evidence quickly.
 |---|---|
 | GitHub repository with the artefact | This repository (`app/`, `wsgi.py`, `serve.py`) |
 | Documentation and project files | `docs/` (SSDLC documents, diagrams, screenshots, evidence) |
-| Clear commit history showing development and version control practice | `git log --graph --oneline --all`: `main`, `develop`, 14 `feature/` branches and one `fix/` branch for each defect or correction, all merged with `--no-ff`, a `release/1.0.0` branch, tags `v1.0.0`, `v1.0.1` and `v1.0.2`, detailed commit messages |
-| AI use statement | `docs/08_AI_Use_Statement.md` |
+| Clear commit history showing development and version control practice | `git log --graph --oneline --all`: `main`, `develop`, a `feature/` branch for each piece of work and a `fix/` branch for each defect or correction, all merged with `--no-ff`, a `release/1.0.0` branch, release tags from `v1.0.0` onwards, detailed commit messages |
+| AI use statement | Submitted separately on Moodle as supporting evidence (not kept in this repository) |
 | Zipped copy for Moodle | `2612567_COM7033_Artefact.zip` (without `.env`, databases, virtual environment or caches) |
 
 ## 2. Scenario: SSDLC products
@@ -68,6 +68,6 @@ repository where it is met, so a marker can find the evidence quickly.
 | Every required part completed | Done (Sections 1 to 5) |
 | Files use the required format and naming | Zip named with the Student ID |
 | Checked against learning outcomes and marking criteria | Sections 4 and 5 |
-| Sources cited and AI use acknowledged | Harvard references in the Evaluation Report, Requirements and Design documents; AI statement (to be confirmed by the student) |
+| Sources cited and AI use acknowledged | Harvard references in the Evaluation Report, Requirements and Design documents; AI use statement submitted separately on Moodle |
 | Final files opened and checked | App started from a clean copy following this README; all tests passed |
 | Uploaded to Moodle before the deadline | Student action |

@@ -170,11 +170,11 @@ Each defect was fixed on its own branch or commit, and the whole suite was run a
 
 | ID | Found by | Defect | Fix | Commit |
 |---|---|---|---|---|
-| D-1 | UT-11 | Admin could create a student account without a Student ID: the inline WTForms check never ran because `Optional()` stops the validator chain, and the database CHECK constraint then raised a server error | Rule moved to a form-level `validate()` | `c0c74a2` |
-| D-2 | IT-14 | `purge-archived --days 0` missed a case archived in the same second (one-second timestamps, `<` comparison) | Query changed to `<=` | `59df598` |
-| D-3 | ST-08 / ST-18 design review | The shared Talisman object kept the settings of the last app created, so a production app in the same process could change another app's headers | One Talisman instance per app | `77848bd` |
-| D-4 | Test run profiling | App start-up took about 1 second because each `CREATE` ran in its own transaction | Each schema runs in one transaction (start-up about 0.16 seconds) | `f38e51b` |
-| D-5 | UI review and IT-14 | CLI commands failed under the test CLI runner ("working outside of application context") | `with_appcontext` on every command | `4cfb69b` |
+| D-1 | UT-11 | Admin could create a student account without a Student ID: the inline WTForms check never ran because `Optional()` stops the validator chain, and the database CHECK constraint then raised a server error | Rule moved to a form-level `validate()` | `106abb5` |
+| D-2 | IT-14 | `purge-archived --days 0` missed a case archived in the same second (one-second timestamps, `<` comparison) | Query changed to `<=` | `0cee82b` |
+| D-3 | ST-08 / ST-18 design review | The shared Talisman object kept the settings of the last app created, so a production app in the same process could change another app's headers | One Talisman instance per app | `c12d769` |
+| D-4 | Test run profiling | App start-up took about 1 second because each `CREATE` ran in its own transaction | Each schema runs in one transaction (start-up about 0.16 seconds) | `8f83960` |
+| D-5 | UI review and IT-14 | CLI commands failed under the test CLI runner ("working outside of application context") | `with_appcontext` on every command | `4856a11` |
 
 Two problems were in the tests rather than the application and were corrected in the tests: an audit
 filter test used an email that really contained "%", and three end-to-end selectors matched two
