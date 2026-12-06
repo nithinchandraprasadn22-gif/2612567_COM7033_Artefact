@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """User entity and identity repository (identity.db).
 
 Every SQL statement uses `?` or `:name` placeholders, as taught in the

@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """Configuration classes for each environment.
 
 Secrets (the session key, encryption keys and the audit HMAC key) are read

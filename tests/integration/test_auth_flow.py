@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """Integration tests: registration, login, logout and password change
 through the Flask test client with real temporary databases
 (IT-01, IT-02, IT-12)."""

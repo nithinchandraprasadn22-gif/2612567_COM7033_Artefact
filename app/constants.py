@@ -1,3 +1,5 @@
+# NENAVATH NITHIN CHANDRA PRASAD
+# STUDENT ID-2612567
 """Fixed values used across the application.
 
 All roles, categories, statuses and audit action names are kept here as

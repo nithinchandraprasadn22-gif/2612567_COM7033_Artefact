@@ -1,3 +1,5 @@
+-- NENAVATH NITHIN CHANDRA PRASAD
+-- STUDENT ID-2612567
 -- audit.db: append-only, tamper-evident audit trail.
 -- Each row stores the hash of the row before it (prev_hash) and its own
 -- HMAC-SHA256 (entry_hash). Changing or removing any row breaks the chain.

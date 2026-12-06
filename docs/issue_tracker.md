@@ -31,9 +31,9 @@ messages (for example `Refs ISS-05`). The same items can be created as GitHub is
 
 | ID | Title | Found by | Fix commit | Status |
 |---|---|---|---|---|
-| ISS-21 | CLI commands fail outside an application context | UI review / IT-14 | `4cfb69b` | Done |
-| ISS-22 | Admin form allowed a student account without Student ID | UT-11 | `c0c74a2` | Done |
-| ISS-23 | Retention purge missed cases archived in the same second | IT-14 | `59df598` | Done |
-| ISS-24 | Shared Talisman instance kept the last app's settings | Security test design | `77848bd` | Done |
-| ISS-25 | Slow start-up: schema created one statement per transaction | Profiling | `f38e51b` | Done |
-| ISS-26 | Waitress dropped forwarded headers behind the reverse proxy | Deployment check | `42dfbd2` | Done |
+| ISS-21 | CLI commands fail outside an application context | UI review / IT-14 | `4856a11` | Done |
+| ISS-22 | Admin form allowed a student account without Student ID | UT-11 | `106abb5` | Done |
+| ISS-23 | Retention purge missed cases archived in the same second | IT-14 | `0cee82b` | Done |
+| ISS-24 | Shared Talisman instance kept the last app's settings | Security test design | `c12d769` | Done |
+| ISS-25 | Slow start-up: schema created one statement per transaction | Profiling | `8f83960` | Done |
+| ISS-26 | Waitress dropped forwarded headers behind the reverse proxy | Deployment check | `10bd5ef` | Done |
