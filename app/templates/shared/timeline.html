@@ -1,0 +1,23 @@
+{# Case history. Expects `timeline` (list of dicts from cases.get_timeline).
+   Every value is auto-escaped by Jinja2; message text keeps its line breaks
+   through CSS (white-space: pre-wrap), never through the |safe filter. #}
+{% if timeline %}
+<ol class="timeline">
+  {% for item in timeline %}
+  <li class="ev-{{ item.event_type }}">
+    <div class="meta">{{ item.created_at|datetime }} &middot; {{ item.actor_name }}{% if item.actor_role %} ({{ ROLE_LABELS.get(item.actor_role, item.actor_role) }}){% endif %}</div>
+    <div class="what">
+      {% if item.event_type == 'created' %}Request submitted
+      {% elif item.event_type == 'status_changed' %}Status changed from {{ item.old_value }} to {{ item.new_value }}
+      {% elif item.event_type == 'assigned' %}Assigned to {{ item.assignee_name }}
+      {% elif item.event_type == 'message' %}Message
+      {% elif item.event_type == 'archived' %}Case archived
+      {% endif %}
+    </div>
+    {% if item.message %}<div class="bubble prose">{{ item.message }}</div>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="muted">No history yet.</p>
+{% endif %}

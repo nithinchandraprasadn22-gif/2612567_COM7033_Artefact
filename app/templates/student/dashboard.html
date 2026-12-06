@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import status_badge %}
+{% block title %}My support requests{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Student dashboard</p>
+    <h1>Hello, {{ current_user.full_name.split(' ')[0] }}</h1>
+    <p class="lead">Here are your support requests and their current status.</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('student.new_case') }}">New support request</a>
+  </div>
+</div>
+
+<div class="stats" aria-label="Your open requests by status">
+  {% for status in STATUSES %}
+  <div class="stat">
+    <div class="label">{{ status }}</div>
+    <div class="value">{{ counts[status] }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card flush">
+  <div class="card-head"><h2>My requests</h2></div>
+  {% if cases %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Reference</th>
+          <th scope="col">Subject</th>
+          <th scope="col">Category</th>
+          <th scope="col">Status</th>
+          <th scope="col">Caseworker</th>
+          <th scope="col" class="nowrap">Submitted</th>
+          <th scope="col" class="nowrap">Last updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for case in cases %}
+        <tr>
+          <td class="nowrap"><a class="ref" href="{{ url_for('student.case_detail', case_id=case.id) }}">{{ case.reference }}</a></td>
+          <td>{{ case.subject }}</td>
+          <td>{{ case.category }}</td>
+          <td>{{ status_badge(case.status) }}{% if case.is_archived %} {{ status_badge(case.status, archived=True) }}{% endif %}</td>
+          <td>{{ staff[case.assigned_staff_id].full_name if case.assigned_staff_id in staff else "Not yet assigned" }}</td>
+          <td class="nowrap">{{ case.created_at|date }}</td>
+          <td class="nowrap">{{ case.updated_at|date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <p>You have not submitted any support requests yet.</p>
+    <a class="btn" href="{{ url_for('student.new_case') }}">Ask for support</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
