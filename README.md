@@ -34,7 +34,8 @@ administrator assigns it to a caseworker, and the caseworker works on it, asks t
 information when needed (**Awaiting Student**) and closes it. Closed cases are archived (read-only) and
 purged after the retention period. Every step is written to the audit log.
 
-The draw.io sources (`.drawio`) are next to the PNG files and open in https://app.diagrams.net.
+The draw.io sources (`.drawio`) are next to the PNG files and open in https://app.diagrams.net. The use
+case, ER and data flow (trust boundary) diagrams are in `webapp_documentation/diagrams/`.
 
 ## 1. Features by role
 
@@ -188,6 +189,9 @@ Running in production (short form):
 5. Back up the `instance` folder regularly and keep the keys apart from the backups. Schedule
    `flask --app wsgi verify-audit` daily and `flask --app wsgi purge-archived` monthly.
 
+The full guide (service account, reverse proxy with TLS, backups, monitoring, key rotation and
+incident response) is `webapp_documentation/06_Deployment_Guide.md`.
+
 ## 6. Project structure
 
 ```
@@ -220,6 +224,10 @@ Running in production (short form):
   diagrams/
     architecture.png            architecture diagram (draw.io source: architecture.drawio)
     website_workflow.png        website workflow diagram (draw.io source: website_workflow.drawio)
+  webapp_documentation/         SSDLC documents 00 to 07 and the issue tracker
+    diagrams/                   all five diagrams (draw.io sources and PNG exports)
+    screenshots/                screenshots of the running application (used in the Test Report)
+    evidence/                   saved test, coverage and scan output
   generate_keys.py              creates .env with fresh random keys
   wsgi.py                       entry point for the flask command and WSGI servers
   serve.py                      production server (Waitress)
@@ -232,10 +240,21 @@ Running in production (short form):
 Created on your machine and never committed (see `.gitignore`): `.env`, `instance/` (the three
 databases), `logs/` and `.venv/`.
 
-The SSDLC documents (requirements specification, project plan, design document, test plan and report,
-deployment guide and evaluation report) and the AI use statement are submitted separately on Moodle.
+## 7. Web application documentation (SSDLC)
 
-## 7. Version control
+| Stage | Document in `webapp_documentation/` |
+|---|---|
+| Requirements analysis | `01_Requirements_Specification.md` (stakeholders, use cases, user stories, functional, security and ethical requirements, data classification, traceability matrix) |
+| Planning | `02_Project_Plan_and_Risk_Assessment.md` and `issue_tracker.md` |
+| Design | `03_Design_Document.md` (architecture, use case, workflow, ER and DFD diagrams, STRIDE threat model, database design) |
+| Testing | `04_Test_Plan.md`, `05_Test_Report.md`, `evidence/`, `screenshots/` |
+| Deployment | `06_Deployment_Guide.md` |
+| Evaluation and maintenance | `07_Evaluation_Report.md` (residual risks, trade-offs, ethics and compliance) |
+| Submission checklist | `00_Submission_Checklist.md` |
+
+The AI use statement is submitted separately on Moodle.
+
+## 8. Version control
 
 Development used `main` (releases), `develop` (integration) and short-lived `feature/` and `fix/`
 branches merged with `--no-ff` merge commits, so each piece of work is visible in the history
