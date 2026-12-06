@@ -10,6 +10,7 @@ from datetime import timedelta
 
 import click
 from flask import current_app
+from flask.cli import with_appcontext
 
 from . import db
 from .audit import record_event, verify_chain
@@ -43,6 +44,7 @@ def register_commands(app):
 
 
 @click.command("init-db")
+@with_appcontext
 def init_db_command():
     """Create the three databases and their tables (safe to run again)."""
     db.init_schema(current_app)
@@ -50,6 +52,7 @@ def init_db_command():
 
 
 @click.command("create-admin")
+@with_appcontext
 @click.option("--email", prompt=True, help="Email address of the administrator")
 @click.option("--name", prompt="Full name", help="Full name of the administrator")
 @click.password_option(help="Password (asked twice, input hidden)")
@@ -67,6 +70,7 @@ def create_admin_command(email, name, password):
 
 
 @click.command("seed-demo")
+@with_appcontext
 def seed_demo_command():
     """Load clearly synthetic demo users and cases (development only)."""
     if current_app.config.get("ENV_NAME") == "production":
@@ -143,6 +147,7 @@ def seed_demo_command():
 
 
 @click.command("rotate-key")
+@with_appcontext
 def rotate_key_command():
     """Re-encrypt every encrypted field with the first key in FIELD_ENCRYPTION_KEYS.
 
@@ -155,6 +160,7 @@ def rotate_key_command():
 
 
 @click.command("verify-audit")
+@with_appcontext
 def verify_audit_command():
     """Check the audit log hash chain. Exit code 1 if it is broken."""
     result = verify_chain()
@@ -168,6 +174,7 @@ def verify_audit_command():
 
 
 @click.command("purge-archived")
+@with_appcontext
 @click.option("--days", type=int, default=None, help="Retention period in days (default: RETENTION_DAYS)")
 @click.option("--yes", is_flag=True, help="Do not ask for confirmation")
 def purge_archived_command(days, yes):
