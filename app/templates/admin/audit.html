@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import pagination %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Accountability</p>
+    <h1>Audit log</h1>
+    <p class="lead">Every login, case access and change is recorded here. Entries cannot be edited or deleted, and each one is linked to the one before it by a keyed hash.</p>
+  </div>
+  <form method="post" action="{{ url_for('admin.verify_audit') }}">
+    {{ verify_form.hidden_tag() }}
+    <button type="submit" class="btn">Verify integrity</button>
+  </form>
+</div>
+
+{% if result %}
+  {% if result.ok %}
+  <p class="flash flash-success" role="status">Integrity check passed: all {{ result.checked }} entries are complete and unchanged.</p>
+  {% else %}
+  <p class="flash flash-error" role="alert">Integrity check FAILED at entry {{ result.first_bad_id }}: {{ result.reason }} {{ result.checked }} entries before it are valid. Report this to the IT Security team.</p>
+  {% endif %}
+{% endif %}
+
+<form class="card filters" method="get" action="{{ url_for('admin.audit_log') }}" role="search">
+  <div class="form-row">
+    <label for="action">Action</label>
+    <select id="action" name="action">
+      <option value="">Any action</option>
+      {% for a in actions %}<option value="{{ a }}" {% if filters.action == a %}selected{% endif %}>{{ a|replace('_', ' ') }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="outcome">Outcome</label>
+    <select id="outcome" name="outcome">
+      <option value="">Any outcome</option>
+      {% for o in outcomes %}<option value="{{ o }}" {% if filters.outcome == o %}selected{% endif %}>{{ o }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="form-row wide">
+    <label for="actor">User email</label>
+    <input type="search" id="actor" name="actor" value="{{ filters.actor }}" maxlength="100">
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">Filter</button>
+    <a class="btn btn-secondary" href="{{ url_for('admin.audit_log') }}">Clear</a>
+  </div>
+</form>
+
+<div class="card flush">
+  <div class="card-head"><h2>{{ total }} event{{ '' if total == 1 else 's' }}</h2></div>
+  {% include "admin/_audit_table.html" with context %}
+  {{ pagination(page, total, per_page, 'admin.audit_log', filters) }}
+</div>
+{% endblock %}

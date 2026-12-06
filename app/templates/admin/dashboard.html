@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Service overview{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Administrator</p>
+    <h1>Service overview</h1>
+    <p class="lead">Workload across the Student Support Service, account security and recent activity.</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('admin.cases', assigned='unassigned') }}">Assign new cases</a>
+    <a class="btn btn-secondary" href="{{ url_for('admin.new_user') }}">Create account</a>
+  </div>
+</div>
+
+<h2>Active cases</h2>
+<div class="stats">
+  {% for status in STATUSES %}
+  <a class="stat" href="{{ url_for('admin.cases', status=status) }}">
+    <div class="label">{{ status }}</div>
+    <div class="value">{{ status_counts[status] }}</div>
+  </a>
+  {% endfor %}
+  <a class="stat {% if unassigned %}alert{% endif %}" href="{{ url_for('admin.cases', assigned='unassigned') }}">
+    <div class="label">Unassigned</div>
+    <div class="value">{{ unassigned }}</div>
+  </a>
+  <a class="stat" href="{{ url_for('admin.cases', archived='archived') }}">
+    <div class="label">Archived</div>
+    <div class="value">{{ archived }}</div>
+  </a>
+</div>
+
+<h2>Accounts and security (last 24 hours)</h2>
+<div class="stats">
+  <a class="stat" href="{{ url_for('admin.users', role='student') }}"><div class="label">Students</div><div class="value">{{ role_counts['student'] }}</div></a>
+  <a class="stat" href="{{ url_for('admin.users', role='staff') }}"><div class="label">Support staff</div><div class="value">{{ role_counts['staff'] }}</div></a>
+  <a class="stat" href="{{ url_for('admin.users', role='admin') }}"><div class="label">Administrators</div><div class="value">{{ role_counts['admin'] }}</div></a>
+  <div class="stat {% if locked %}alert{% endif %}"><div class="label">Locked accounts</div><div class="value">{{ locked }}</div></div>
+  <a class="stat {% if failed_logins %}alert{% endif %}" href="{{ url_for('admin.audit_log', action='login_failed') }}"><div class="label">Failed logins</div><div class="value">{{ failed_logins }}</div></a>
+  <a class="stat {% if denied %}alert{% endif %}" href="{{ url_for('admin.audit_log', action='access_denied') }}"><div class="label">Access denied</div><div class="value">{{ denied }}</div></a>
+</div>
+
+<div class="card flush">
+  <div class="card-head">
+    <h2>Recent activity</h2>
+    <a class="btn btn-secondary btn-small" href="{{ url_for('admin.audit_log') }}">Open audit log</a>
+  </div>
+  {% include "admin/_audit_table.html" with context %}
+</div>
+{% endblock %}

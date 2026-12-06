@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import role_badge, pagination %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Administrator</p>
+    <h1>Users and roles</h1>
+    <p class="lead">Create staff accounts, change roles, deactivate accounts and unlock locked accounts.</p>
+  </div>
+  <div class="actions"><a class="btn" href="{{ url_for('admin.new_user') }}">Create account</a></div>
+</div>
+
+<form class="card filters" method="get" action="{{ url_for('admin.users') }}" role="search">
+  <div class="form-row wide">
+    <label for="q">Search</label>
+    <input type="search" id="q" name="q" value="{{ filters.q }}" maxlength="100" placeholder="Name, email or Student ID">
+  </div>
+  <div class="form-row">
+    <label for="role">Role</label>
+    <select id="role" name="role">
+      <option value="">Any role</option>
+      {% for r, label in ROLE_LABELS.items() %}<option value="{{ r }}" {% if filters.role == r %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">Search</button>
+    <a class="btn btn-secondary" href="{{ url_for('admin.users') }}">Clear</a>
+  </div>
+</form>
+
+<div class="card flush">
+  <div class="card-head"><h2>{{ total }} account{{ '' if total == 1 else 's' }}</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Role</th>
+          <th scope="col">Status</th>
+          <th scope="col">Open cases</th>
+          <th scope="col" class="nowrap">Last login</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td><a href="{{ url_for('admin.user_detail', user_id=u.id) }}">{{ u.full_name }}</a>{% if u.student_number %}<br><span class="muted small">{{ u.student_number }}</span>{% endif %}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ role_badge(u.role) }}</td>
+          <td>
+            {% if not u.is_active %}<span class="badge badge-archived">Deactivated</span>
+            {% elif u.is_locked() %}<span class="badge badge-danger">Locked</span>
+            {% else %}<span class="badge badge-closed">Active</span>{% endif %}
+          </td>
+          <td>{{ open_cases.get(u.id, "") }}</td>
+          <td class="nowrap">{{ u.last_login_at|datetime if u.last_login_at else "Never" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {{ pagination(page, total, per_page, 'admin.users', filters) }}
+</div>
+{% endblock %}

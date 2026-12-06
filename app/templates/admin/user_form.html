@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_field %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('admin.users') }}">Users</a></p>
+<div class="card narrow">
+  <p class="eyebrow">Administrator</p>
+  <h1>Create account</h1>
+  <p class="muted">A strong temporary password is generated for the new account. The person must choose their own password when they first log in.</p>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ render_field(form.full_name, required=True, maxlength=100) }}
+    {{ render_field(form.email, required=True, maxlength=254) }}
+    {{ render_field(form.role, hint="Support staff can only open cases assigned to them. Administrators can see every case and manage accounts.") }}
+    <div class="form-split">
+      {{ render_field(form.student_number, maxlength=7, inputmode="numeric") }}
+      {{ render_field(form.course, maxlength=100) }}
+    </div>
+    <button type="submit" class="btn btn-block">Create account</button>
+  </form>
+</div>
+{% endblock %}

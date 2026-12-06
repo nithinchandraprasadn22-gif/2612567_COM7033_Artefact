@@ -1,0 +1,41 @@
+{# Audit events table. Expects `events` (or `recent`). Details are shown as
+   escaped text, never as HTML. #}
+{% set rows = events if events is defined else recent %}
+{% if rows %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col" class="nowrap">When</th>
+        <th scope="col">Who</th>
+        <th scope="col">Action</th>
+        <th scope="col">Target</th>
+        <th scope="col">Outcome</th>
+        <th scope="col">IP address</th>
+        <th scope="col">Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in rows %}
+      <tr>
+        <td class="muted">{{ e.id }}</td>
+        <td class="nowrap">{{ e.occurred_at|datetime }}</td>
+        <td>{{ e.actor_email or "anonymous" }}{% if e.actor_role %}<br><span class="muted small">{{ ROLE_LABELS.get(e.actor_role, e.actor_role) }}</span>{% endif %}</td>
+        <td class="nowrap">{{ e.action|replace('_', ' ') }}</td>
+        <td class="nowrap">{% if e.target_type %}{{ e.target_type }} {{ e.target_id }}{% endif %}</td>
+        <td>
+          {% if e.outcome == 'success' %}<span class="badge badge-closed">success</span>
+          {% elif e.outcome == 'denied' %}<span class="badge badge-danger">denied</span>
+          {% else %}<span class="badge badge-in-progress">failure</span>{% endif %}
+        </td>
+        <td class="nowrap small">{{ e.ip_address or "" }}</td>
+        <td class="small">{{ e.details or "" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty"><p>No audit events match.</p></div>
+{% endif %}
