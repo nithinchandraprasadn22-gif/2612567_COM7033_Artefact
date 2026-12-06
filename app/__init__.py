@@ -47,6 +47,9 @@ def create_app(config_name=None, overrides=None):
     _register_hooks(app)
     _register_error_handlers(app)
     _register_template_helpers(app)
+
+    from .cli import register_commands
+    register_commands(app)
     return app
 
 
