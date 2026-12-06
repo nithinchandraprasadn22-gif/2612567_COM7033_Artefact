@@ -1,0 +1,273 @@
+Test run: 2026-12-06 20:26 UTC | Python 3.12.9 | Windows Server 2025 | pytest 9.2.0, pytest-cov 7.1.0, Playwright 1.65.3 (Chromium)
+============================= test session starts =============================
+platform win32 -- Python 3.12.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Administrator\Downloads\Yash_Freied_Dev-20261206T183757Z-1-001\Yash_Freied_Dev\student-support-cms\.venv\Scripts\python.exe
+rootdir: C:\Users\Administrator\Downloads\Yash_Freied_Dev-20261206T183757Z-1-001\Yash_Freied_Dev\student-support-cms
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.9, cov-7.1.0
+collecting ... collected 220 items
+
+tests/e2e/test_user_journeys.py::test_e2e01_new_student_registers_and_submits_a_request PASSED [  0%]
+tests/e2e/test_user_journeys.py::test_e2e02_to_e2e04_full_case_lifecycle_across_three_roles PASSED [  0%]
+tests/e2e/test_user_journeys.py::test_e2e05_student_cannot_open_another_students_case PASSED [  1%]
+tests/e2e/test_user_journeys.py::test_e2e05_account_lockout_in_the_browser PASSED [  1%]
+tests/e2e/test_user_journeys.py::test_e2e06_logout_and_back_button_do_not_reveal_data PASSED [  2%]
+tests/e2e/test_user_journeys.py::test_e2e06_admin_verifies_audit_integrity PASSED [  2%]
+tests/e2e/test_user_journeys.py::test_e2e06_layout_works_on_a_phone PASSED [  3%]
+tests/integration/test_admin_and_platform.py::test_it10_admin_creates_staff_account_with_forced_password_change PASSED [  3%]
+tests/integration/test_admin_and_platform.py::test_it10_admin_creates_student_account PASSED [  4%]
+tests/integration/test_admin_and_platform.py::test_it10_role_change_deactivate_unlock_and_reset PASSED [  4%]
+tests/integration/test_admin_and_platform.py::test_it10_deactivating_staff_warns_about_open_cases PASSED [  5%]
+tests/integration/test_admin_and_platform.py::test_it10_unknown_user_is_404 PASSED [  5%]
+tests/integration/test_admin_and_platform.py::test_it11_audit_viewer_filters_and_integrity_check PASSED [  5%]
+tests/integration/test_admin_and_platform.py::test_it11_admin_case_filters PASSED [  6%]
+tests/integration/test_admin_and_platform.py::test_it14_cli_commands PASSED [  6%]
+tests/integration/test_admin_and_platform.py::test_it14_seed_demo_refused_in_production PASSED [  7%]
+tests/integration/test_admin_and_platform.py::test_it15_three_separate_databases PASSED [  7%]
+tests/integration/test_admin_and_platform.py::test_it15_expired_lock_allows_login_again PASSED [  8%]
+tests/integration/test_auth_flow.py::test_it01_registration_creates_student_with_hash PASSED [  8%]
+tests/integration/test_auth_flow.py::test_it01_duplicate_registration_is_refused PASSED [  9%]
+tests/integration/test_auth_flow.py::test_it01_registration_page_and_logged_in_redirects PASSED [  9%]
+tests/integration/test_auth_flow.py::test_it02_login_routes_each_role_to_its_dashboard PASSED [ 10%]
+tests/integration/test_auth_flow.py::test_it02_login_and_logout_are_audited PASSED [ 10%]
+tests/integration/test_auth_flow.py::test_it02_logout_requires_post PASSED [ 10%]
+tests/integration/test_auth_flow.py::test_it12_change_password_flow PASSED [ 11%]
+tests/integration/test_auth_flow.py::test_it12_new_password_must_differ_and_follow_policy PASSED [ 11%]
+tests/integration/test_auth_flow.py::test_public_pages_render PASSED     [ 12%]
+tests/integration/test_case_flows.py::test_it03_student_submits_request PASSED [ 12%]
+tests/integration/test_case_flows.py::test_it03_invalid_request_shows_errors PASSED [ 13%]
+tests/integration/test_case_flows.py::test_it04_student_views_own_case_and_view_is_audited PASSED [ 13%]
+tests/integration/test_case_flows.py::test_it05_student_reply_moves_awaiting_case_back_to_in_progress PASSED [ 14%]
+tests/integration/test_case_flows.py::test_it06_admin_assigns_case_and_staff_sees_it PASSED [ 14%]
+tests/integration/test_case_flows.py::test_it07_staff_status_update_reaches_student PASSED [ 15%]
+tests/integration/test_case_flows.py::test_it08_internal_note_visible_to_staff_and_admin PASSED [ 15%]
+tests/integration/test_case_flows.py::test_it09_archive_closed_case PASSED [ 15%]
+tests/integration/test_case_flows.py::test_it13_my_data_export_contains_only_own_data PASSED [ 16%]
+tests/integration/test_case_flows.py::test_staff_dashboard_filter PASSED [ 16%]
+tests/integration/test_resilience.py::test_audit_write_failure_does_not_break_the_request_but_is_logged PASSED [ 17%]
+tests/integration/test_resilience.py::test_registration_race_on_unique_email_gives_friendly_message PASSED [ 17%]
+tests/integration/test_resilience.py::test_role_required_rejects_unknown_roles_at_start_up PASSED [ 18%]
+tests/integration/test_resilience.py::test_password_hashing_works_outside_an_app_context PASSED [ 18%]
+tests/security/test_d_denial_of_service.py::test_st03_login_is_rate_limited PASSED [ 19%]
+tests/security/test_d_denial_of_service.py::test_st03_registration_is_rate_limited PASSED [ 19%]
+tests/security/test_d_denial_of_service.py::test_st24_oversized_request_is_rejected PASSED [ 20%]
+tests/security/test_d_denial_of_service.py::test_st24_field_limits_stop_large_stored_text PASSED [ 20%]
+tests/security/test_d_denial_of_service.py::test_st24_pagination_handles_hostile_page_numbers PASSED [ 20%]
+tests/security/test_e_elevation_of_privilege.py::test_st13_registration_cannot_choose_a_role PASSED [ 21%]
+tests/security/test_e_elevation_of_privilege.py::test_st14_non_admins_are_blocked_from_every_admin_route[student] PASSED [ 21%]
+tests/security/test_e_elevation_of_privilege.py::test_st14_non_admins_are_blocked_from_every_admin_route[staff] PASSED [ 22%]
+tests/security/test_e_elevation_of_privilege.py::test_st14_roles_cannot_cross_into_each_others_areas PASSED [ 22%]
+tests/security/test_e_elevation_of_privilege.py::test_st18_security_headers_present PASSED [ 23%]
+tests/security/test_e_elevation_of_privilege.py::test_st18_hsts_in_production PASSED [ 23%]
+tests/security/test_e_elevation_of_privilege.py::test_st21_login_next_parameter_cannot_redirect_off_site[https://evil.example/phish-/dashboard] PASSED [ 24%]
+tests/security/test_e_elevation_of_privilege.py::test_st21_login_next_parameter_cannot_redirect_off_site[//evil.example-/dashboard] PASSED [ 24%]
+tests/security/test_e_elevation_of_privilege.py::test_st21_login_next_parameter_cannot_redirect_off_site[/\\evil.example-/dashboard] PASSED [ 25%]
+tests/security/test_e_elevation_of_privilege.py::test_st21_login_next_parameter_cannot_redirect_off_site[javascript:alert(1)-/dashboard] PASSED [ 25%]
+tests/security/test_e_elevation_of_privilege.py::test_st21_login_next_parameter_cannot_redirect_off_site[/student/my-data-/student/my-data] PASSED [ 25%]
+tests/security/test_e_elevation_of_privilege.py::test_st25_admin_cannot_change_or_deactivate_themselves PASSED [ 26%]
+tests/security/test_e_elevation_of_privilege.py::test_st25_last_active_admin_rule PASSED [ 26%]
+tests/security/test_e_elevation_of_privilege.py::test_st25_one_admin_can_demote_another_and_their_session_ends PASSED [ 27%]
+tests/security/test_i_information_disclosure.py::test_st10_idor_student_cannot_open_another_students_case PASSED [ 27%]
+tests/security/test_i_information_disclosure.py::test_st10_idor_scan_of_many_ids_finds_nothing PASSED [ 28%]
+tests/security/test_i_information_disclosure.py::test_st11_internal_notes_never_reach_the_student PASSED [ 28%]
+tests/security/test_i_information_disclosure.py::test_st12_staff_cannot_open_cases_assigned_to_others PASSED [ 29%]
+tests/security/test_i_information_disclosure.py::test_st17_stored_xss_is_escaped_everywhere PASSED [ 29%]
+tests/security/test_i_information_disclosure.py::test_st19_sensitive_text_is_encrypted_in_the_database_file PASSED [ 30%]
+tests/security/test_i_information_disclosure.py::test_st22_errors_do_not_reveal_internal_details PASSED [ 30%]
+tests/security/test_i_information_disclosure.py::test_st22_not_found_and_method_pages_are_generic PASSED [ 30%]
+tests/security/test_i_information_disclosure.py::test_private_pages_are_not_cached PASSED [ 31%]
+tests/security/test_r_repudiation.py::test_st20_every_important_action_is_recorded_with_who_what_when PASSED [ 31%]
+tests/security/test_r_repudiation.py::test_st20_audit_log_cannot_be_changed_through_the_app_connection PASSED [ 32%]
+tests/security/test_r_repudiation.py::test_st20_direct_file_tampering_is_detected[edit] PASSED [ 32%]
+tests/security/test_r_repudiation.py::test_st20_direct_file_tampering_is_detected[delete] PASSED [ 33%]
+tests/security/test_r_repudiation.py::test_st20_direct_file_tampering_is_detected[relink] PASSED [ 33%]
+tests/security/test_r_repudiation.py::test_st20_audit_never_contains_passwords_or_case_text PASSED [ 34%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/dashboard] PASSED [ 34%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/account] PASSED [ 35%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/account/password] PASSED [ 35%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/student/] PASSED [ 35%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/student/cases/new] PASSED [ 36%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/student/cases/1] PASSED [ 36%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/student/my-data] PASSED [ 37%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/student/my-data/download] PASSED [ 37%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/staff/] PASSED [ 38%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/staff/cases/1] PASSED [ 38%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/admin/] PASSED [ 39%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/admin/cases] PASSED [ 39%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/admin/cases/1] PASSED [ 40%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/admin/users] PASSED [ 40%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/admin/users/new] PASSED [ 40%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/admin/users/1] PASSED [ 41%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_protected_page[/admin/audit] PASSED [ 41%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_action[/auth/logout] PASSED [ 42%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_action[/student/cases/1/reply] PASSED [ 42%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_action[/cases/1/status] PASSED [ 43%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_action[/cases/1/notes] PASSED [ 43%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_action[/admin/cases/1/assign] PASSED [ 44%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_action[/admin/cases/1/archive] PASSED [ 44%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_action[/admin/users/1/role] PASSED [ 45%]
+tests/security/test_s_spoofing.py::test_st01_login_required_for_every_action[/admin/audit/verify] PASSED [ 45%]
+tests/security/test_s_spoofing.py::test_st02_account_locks_after_five_failures PASSED [ 45%]
+tests/security/test_s_spoofing.py::test_st02_lock_expires_after_fifteen_minutes PASSED [ 46%]
+tests/security/test_s_spoofing.py::test_st04_same_message_for_unknown_email_and_wrong_password PASSED [ 46%]
+tests/security/test_s_spoofing.py::test_st05_passwords_stored_only_as_bcrypt_hashes PASSED [ 47%]
+tests/security/test_s_spoofing.py::test_st06_session_is_renewed_at_login PASSED [ 47%]
+tests/security/test_s_spoofing.py::test_st07_session_expires_after_idle_and_absolute_timeouts[last_active-delta0] PASSED [ 48%]
+tests/security/test_s_spoofing.py::test_st07_session_expires_after_idle_and_absolute_timeouts[login_at-delta1] PASSED [ 48%]
+tests/security/test_s_spoofing.py::test_st07_activity_keeps_session_alive PASSED [ 49%]
+tests/security/test_s_spoofing.py::test_st07_session_without_timestamps_is_rejected PASSED [ 49%]
+tests/security/test_s_spoofing.py::test_st08_cookie_flags_in_development_and_production PASSED [ 50%]
+tests/security/test_s_spoofing.py::test_st09_csrf_token_required_on_every_form PASSED [ 50%]
+tests/security/test_s_spoofing.py::test_st26_deactivated_user_is_signed_out_immediately PASSED [ 50%]
+tests/security/test_t_tampering.py::test_st15_sql_injection_in_login_does_not_bypass_auth[' OR '1'='1] PASSED [ 51%]
+tests/security/test_t_tampering.py::test_st15_sql_injection_in_login_does_not_bypass_auth[' OR 1=1 --] PASSED [ 51%]
+tests/security/test_t_tampering.py::test_st15_sql_injection_in_login_does_not_bypass_auth[admin'--] PASSED [ 52%]
+tests/security/test_t_tampering.py::test_st15_sql_injection_in_login_does_not_bypass_auth["; DROP TABLE users; --] PASSED [ 52%]
+tests/security/test_t_tampering.py::test_st15_sql_injection_in_login_does_not_bypass_auth[1; DELETE FROM cases] PASSED [ 53%]
+tests/security/test_t_tampering.py::test_st15_sql_injection_in_login_does_not_bypass_auth[%' UNION SELECT password_hash FROM users --] PASSED [ 53%]
+tests/security/test_t_tampering.py::test_st16_sql_injection_in_search_filters_is_treated_as_text[' OR '1'='1] PASSED [ 54%]
+tests/security/test_t_tampering.py::test_st16_sql_injection_in_search_filters_is_treated_as_text[' OR 1=1 --] PASSED [ 54%]
+tests/security/test_t_tampering.py::test_st16_sql_injection_in_search_filters_is_treated_as_text[admin'--] PASSED [ 55%]
+tests/security/test_t_tampering.py::test_st16_sql_injection_in_search_filters_is_treated_as_text["; DROP TABLE users; --] PASSED [ 55%]
+tests/security/test_t_tampering.py::test_st16_sql_injection_in_search_filters_is_treated_as_text[1; DELETE FROM cases] PASSED [ 55%]
+tests/security/test_t_tampering.py::test_st16_sql_injection_in_search_filters_is_treated_as_text[%' UNION SELECT password_hash FROM users --] PASSED [ 56%]
+tests/security/test_t_tampering.py::test_st23_owner_cannot_be_forged_when_creating_a_case PASSED [ 56%]
+tests/security/test_t_tampering.py::test_st23_students_cannot_use_staff_actions PASSED [ 57%]
+tests/security/test_t_tampering.py::test_st23_staff_cannot_change_unassigned_cases PASSED [ 57%]
+tests/security/test_t_tampering.py::test_st23_state_changes_require_post PASSED [ 58%]
+tests/security/test_t_tampering.py::test_st23_direct_edit_of_encrypted_field_is_detected PASSED [ 58%]
+tests/unit/test_audit_chain.py::test_ut06_hash_is_deterministic_and_keyed PASSED [ 59%]
+tests/unit/test_audit_chain.py::test_ut06_chain_links_and_verifies PASSED [ 59%]
+tests/unit/test_audit_chain.py::test_ut06_empty_log_is_valid PASSED      [ 60%]
+tests/unit/test_audit_chain.py::test_ut06_details_are_cleaned PASSED     [ 60%]
+tests/unit/test_audit_chain.py::test_ut06_unknown_action_or_outcome_rejected PASSED [ 60%]
+tests/unit/test_audit_chain.py::test_ut06_outside_request_marks_source_as_cli PASSED [ 61%]
+tests/unit/test_audit_chain.py::test_ut06_list_and_count_events PASSED   [ 61%]
+tests/unit/test_case_rules.py::test_ut08_reference_format PASSED         [ 62%]
+tests/unit/test_case_rules.py::test_ut08_created_case_gets_reference_and_history PASSED [ 62%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[New-In Progress] PASSED [ 63%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[New-Awaiting Student] PASSED [ 63%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[New-Closed] PASSED [ 64%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[In Progress-New] PASSED [ 64%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[In Progress-Awaiting Student] PASSED [ 65%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[In Progress-Closed] PASSED [ 65%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[Awaiting Student-New] PASSED [ 65%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[Awaiting Student-In Progress] PASSED [ 66%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[Awaiting Student-Closed] PASSED [ 66%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[Closed-New] PASSED [ 67%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[Closed-In Progress] PASSED [ 67%]
+tests/unit/test_case_rules.py::test_ut07_only_allowed_transitions_are_accepted[Closed-Awaiting Student] PASSED [ 68%]
+tests/unit/test_case_rules.py::test_ut07_same_status_needs_a_message PASSED [ 68%]
+tests/unit/test_case_rules.py::test_ut07_invalid_status_and_category_rejected PASSED [ 69%]
+tests/unit/test_case_rules.py::test_ut07_archived_case_is_read_only PASSED [ 69%]
+tests/unit/test_case_rules.py::test_ut07_only_closed_cases_can_be_archived PASSED [ 70%]
+tests/unit/test_case_rules.py::test_ut07_student_reply_rules PASSED      [ 70%]
+tests/unit/test_case_rules.py::test_ut07_assignment_rules PASSED         [ 70%]
+tests/unit/test_crypto.py::test_ut03_round_trip_including_unicode PASSED [ 71%]
+tests/unit/test_crypto.py::test_ut03_same_text_gives_different_tokens PASSED [ 71%]
+tests/unit/test_crypto.py::test_ut03_none_passes_through PASSED          [ 72%]
+tests/unit/test_crypto.py::test_ut03_app_helpers_use_configured_key PASSED [ 72%]
+tests/unit/test_crypto.py::test_ut04_tampered_token_is_detected PASSED   [ 73%]
+tests/unit/test_crypto.py::test_ut04_wrong_key_cannot_decrypt PASSED     [ 73%]
+tests/unit/test_crypto.py::test_ut04_display_helper_fails_securely PASSED [ 74%]
+tests/unit/test_crypto.py::test_ut05_key_rotation_with_multifernet PASSED [ 74%]
+tests/unit/test_crypto.py::test_ut05_parse_keys_and_empty_list PASSED    [ 75%]
+tests/unit/test_forms.py::TestRegistrationForm::test_invalid_email_rejected PASSED [ 75%]
+tests/unit/test_forms.py::TestRegistrationForm::test_name_allows_international_names_but_not_markup PASSED [ 75%]
+tests/unit/test_forms.py::TestRegistrationForm::test_passwords_must_match PASSED [ 76%]
+tests/unit/test_forms.py::TestRegistrationForm::test_privacy_notice_must_be_accepted PASSED [ 76%]
+tests/unit/test_forms.py::TestRegistrationForm::test_student_id_must_be_seven_digits PASSED [ 77%]
+tests/unit/test_forms.py::TestRegistrationForm::test_university_domain_enforced_when_configured PASSED [ 77%]
+tests/unit/test_forms.py::TestRegistrationForm::test_valid_registration_passes PASSED [ 78%]
+tests/unit/test_forms.py::TestRegistrationForm::test_weak_password_rejected_with_policy_message PASSED [ 78%]
+tests/unit/test_forms.py::TestRegistrationForm::test_whitespace_is_stripped PASSED [ 79%]
+tests/unit/test_forms.py::TestCaseForms::test_admin_user_form_requires_student_fields_for_students PASSED [ 79%]
+tests/unit/test_forms.py::TestCaseForms::test_category_must_be_on_allow_list PASSED [ 80%]
+tests/unit/test_forms.py::TestCaseForms::test_consent_required PASSED    [ 80%]
+tests/unit/test_forms.py::TestCaseForms::test_description_length_limits PASSED [ 80%]
+tests/unit/test_forms.py::TestCaseForms::test_status_must_be_one_of_four PASSED [ 81%]
+tests/unit/test_forms.py::TestCaseForms::test_valid_case_passes PASSED   [ 81%]
+tests/unit/test_passwords.py::test_ut01_hash_is_salted_bcrypt_and_verifies PASSED [ 82%]
+tests/unit/test_passwords.py::test_ut01_verify_never_raises_on_bad_input[anything-not-a-bcrypt-hash] PASSED [ 82%]
+tests/unit/test_passwords.py::test_ut01_verify_never_raises_on_bad_input[-$2b$04$abcdefghijklmnopqrstuu] PASSED [ 83%]
+tests/unit/test_passwords.py::test_ut01_verify_never_raises_on_bad_input[None-None] PASSED [ 83%]
+tests/unit/test_passwords.py::test_ut01_verify_never_raises_on_bad_input[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-$2b$04$abcdefghijklmnopqrstuu] PASSED [ 84%]
+tests/unit/test_passwords.py::test_ut01_dummy_verify_always_false PASSED [ 84%]
+tests/unit/test_passwords.py::test_ut01_cost_factor_comes_from_config PASSED [ 85%]
+tests/unit/test_passwords.py::test_ut02_policy_rejects_weak_passwords[short-at least 12] PASSED [ 85%]
+tests/unit/test_passwords.py::test_ut02_policy_rejects_weak_passwords[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-no more than 64] PASSED [ 85%]
+tests/unit/test_passwords.py::test_ut02_policy_rejects_weak_passwords[password1234-too common] PASSED [ 86%]
+tests/unit/test_passwords.py::test_ut02_policy_rejects_weak_passwords[123456789012-too common] PASSED [ 86%]
+tests/unit/test_passwords.py::test_ut02_policy_rejects_weak_passwords[aaaaaaaaaaaaaa-too common] PASSED [ 87%]
+tests/unit/test_passwords.py::test_ut02_policy_rejects_weak_passwords[abcdefghijklm-too common] PASSED [ 87%]
+tests/unit/test_passwords.py::test_ut02_policy_rejects_weak_passwords[Password2026!-common word] PASSED [ 88%]
+tests/unit/test_passwords.py::test_ut02_policy_rejects_weak_passwords[!!Welcome!!2026-common word] PASSED [ 88%]
+tests/unit/test_passwords.py::test_ut02_policy_rejects_personal_details PASSED [ 89%]
+tests/unit/test_passwords.py::test_ut02_policy_accepts_a_long_passphrase PASSED [ 89%]
+tests/unit/test_passwords.py::test_ut02_policy_handles_missing_password PASSED [ 90%]
+tests/unit/test_permissions.py::test_ut09_view_matrix PASSED             [ 90%]
+tests/unit/test_permissions.py::test_ut09_deny_by_default PASSED         [ 90%]
+tests/unit/test_permissions.py::test_ut09_manage_matrix PASSED           [ 91%]
+tests/unit/test_redirects_and_config.py::TestSafeRedirect::test_external_and_tricky_targets_blocked PASSED [ 91%]
+tests/unit/test_redirects_and_config.py::TestSafeRedirect::test_local_paths_allowed PASSED [ 92%]
+tests/unit/test_redirects_and_config.py::test_ut13_valid_settings_pass PASSED [ 92%]
+tests/unit/test_redirects_and_config.py::test_ut13_unsafe_settings_stop_start_up[changes0-SECRET_KEY] PASSED [ 93%]
+tests/unit/test_redirects_and_config.py::test_ut13_unsafe_settings_stop_start_up[changes1-SECRET_KEY] PASSED [ 93%]
+tests/unit/test_redirects_and_config.py::test_ut13_unsafe_settings_stop_start_up[changes2-AUDIT_HMAC_KEY] PASSED [ 94%]
+tests/unit/test_redirects_and_config.py::test_ut13_unsafe_settings_stop_start_up[changes3-at least one Fernet key] PASSED [ 94%]
+tests/unit/test_redirects_and_config.py::test_ut13_unsafe_settings_stop_start_up[changes4-not a valid Fernet key] PASSED [ 95%]
+tests/unit/test_redirects_and_config.py::test_ut13_production_is_the_default_and_secure PASSED [ 95%]
+tests/unit/test_repositories.py::test_ut14_create_and_find_user_case_insensitive PASSED [ 95%]
+tests/unit/test_repositories.py::test_ut14_duplicates_and_bad_role_rejected PASSED [ 96%]
+tests/unit/test_repositories.py::test_ut14_failed_logins_lock_after_threshold PASSED [ 96%]
+tests/unit/test_repositories.py::test_ut14_session_token_checks_version_and_status PASSED [ 97%]
+tests/unit/test_repositories.py::test_ut14_listing_counting_and_bulk_lookup PASSED [ 97%]
+tests/unit/test_repositories.py::test_ut15_case_text_is_encrypted_in_storage PASSED [ 98%]
+tests/unit/test_repositories.py::test_ut15_lists_and_counts PASSED       [ 98%]
+tests/unit/test_repositories.py::test_ut15_export_excludes_internal_notes PASSED [ 99%]
+tests/unit/test_repositories.py::test_ut15_purge_removes_only_old_archived_cases PASSED [ 99%]
+tests/unit/test_repositories.py::test_ut15_date_helpers PASSED           [100%]
+
+- generated xml file: C:\Users\Administrator\Downloads\Yash_Freied_Dev-20261206T183757Z-1-001\Yash_Freied_Dev\student-support-cms\docs\evidence\junit_results.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.9-final-0 _______________
+
+Name                          Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------
+app\__init__.py                 114      1     16      2    98%   30->34, 40
+app\admin\__init__.py             1      0      0      0   100%
+app\admin\routes.py             220      9     44      9    93%   147, 236, 240, 254, 260, 277, 292, 307, 341
+app\audit.py                     87      1     22      1    98%   161
+app\auth\__init__.py              1      0      0      0   100%
+app\auth\routes.py               90      0     24      0   100%
+app\casework\__init__.py          1      0      0      0   100%
+app\casework\routes.py           59      1     20      1    97%   29
+app\cli.py                      115      1     18      1    98%   187
+app\config.py                   102      1     14      1    98%   35
+app\constants.py                 50      0      0      0   100%
+app\db.py                        51      0     10      0   100%
+app\extensions.py                 9      0      0      0   100%
+app\forms\__init__.py             2      0      0      0   100%
+app\forms\admin_forms.py         27      0      6      0   100%
+app\forms\auth_forms.py          46      0     10      0   100%
+app\forms\case_forms.py          30      0      0      0   100%
+app\main\__init__.py              1      0      0      0   100%
+app\main\routes.py               49      0     10      0   100%
+app\models\__init__.py            0      0      0      0   100%
+app\models\cases.py             177      0     38      0   100%
+app\models\users.py             140      0     10      0   100%
+app\security\__init__.py          0      0      0      0   100%
+app\security\crypto.py           47      0     10      0   100%
+app\security\decorators.py       21      0      6      0   100%
+app\security\passwords.py        64      0     26      0   100%
+app\security\permissions.py      28      0     16      0   100%
+app\security\redirects.py        12      0      8      0   100%
+app\staff\__init__.py             1      0      0      0   100%
+app\staff\routes.py              26      0      0      0   100%
+app\student\__init__.py           1      0      0      0   100%
+app\student\routes.py            69      0     10      0   100%
+app\utils.py                     25      0      8      0   100%
+app\views.py                     10      0      2      0   100%
+-------------------------------------------------------------------------
+TOTAL                          1676     14    328     15    99%
+======================= 220 passed in 76.58s (0:01:16) ========================
